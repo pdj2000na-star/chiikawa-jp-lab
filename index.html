@@ -213,12 +213,40 @@
     color: var(--muted);
   }
   .jp-text {
-    font-size: 24px;
+    font-size: 25px;
     font-weight: 700;
-    line-height: 1.45;
+    line-height: 1.85;
     color: var(--ink);
     margin: 2px 0 6px;
     letter-spacing: 0.2px;
+  }
+  .jp-text ruby { ruby-position: over; }
+  .jp-text rt {
+    font-size: 0.5em;
+    font-weight: 600;
+    color: var(--blue-ink);
+    letter-spacing: 0;
+  }
+  .pron-toggle-row {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 10px;
+  }
+  .pron-toggle {
+    min-height: 40px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1.5px solid #F3C4D0;
+    background: var(--soft-pink);
+    color: #9E334E;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .pron-toggle.off {
+    border-color: var(--line);
+    background: var(--paper);
+    color: var(--muted);
   }
   .ko-pron {
     font-size: 15px;
@@ -392,6 +420,9 @@
     <button class="tab" id="tabQuiz" type="button">작은 퀴즈 (3문제)</button>
   </div>
 
+  <div class="pron-toggle-row" id="pronToggleRow">
+    <button class="pron-toggle" id="btnPronToggle" type="button">한글 발음 ON</button>
+  </div>
   <main id="panelStudy" class="list"></main>
   <main id="panelQuiz" class="hidden"></main>
 
@@ -420,7 +451,7 @@ const LINES = [
     no: 2,
     ts: "0:05",
     who: "하치와레",
-    jp: "チャリメラ、食べる？",
+    jp: "チャリメラ、<ruby>食<rt>た</rt></ruby>べる？",
     pron: "챠리메라, 타베루?",
     ko: "차리메라 먹을래?",
     tip: "'타베루?(먹을래?)'는 끝만 올려 말하면 질문이 돼요. 원래 이름은 チャルメラ인데 하치와레가 귀엽게 잘못 읽었어요!",
@@ -431,7 +462,7 @@ const LINES = [
     no: 3,
     ts: "0:15",
     who: "하치와레",
-    jp: "食べよ、ねっ？ 作るね！",
+    jp: "<ruby>食<rt>た</rt></ruby>べよ、ねっ？ <ruby>作<rt>つく</rt></ruby>るね！",
     pron: "타베요, 네? 츠쿠루네!",
     ko: "먹자, 응? 내가 만들어 줄게!",
     tip: "'타베요'는 같이 먹자, '츠쿠루네'는 내가 만들게라는 다정한 친구 말투예요.",
@@ -442,7 +473,7 @@ const LINES = [
     no: 4,
     ts: "0:23",
     who: "하치와레",
-    jp: "具、なくてもさ、おいしいよね。",
+    jp: "<ruby>具<rt>ぐ</rt></ruby>、なくてもさ、おいしいよね。",
     pron: "구, 나쿠테모사, 오이시이요네.",
     ko: "건더기가 없어도 말이야, 맛있지.",
     tip: "'오이시이(맛있다)' 뒤에 '요네'를 붙이면 '그렇지?' 하고 공감할 때 쓰는 말이에요.",
@@ -453,7 +484,7 @@ const LINES = [
     no: 5,
     ts: "0:57",
     who: "하치와레",
-    jp: "チャルメラ、最高！",
+    jp: "チャルメラ、<ruby>最高<rt>さいこう</rt></ruby>！",
     pron: "챠루메라, 사이코-!",
     ko: "차루메라, 최고!",
     tip: "드디어 맞는 이름으로 불렀어요! '사이코-'는 기분 좋을 때 외치는 말이에요.",
@@ -486,6 +517,7 @@ const QUIZZES = [
 ];
 
 const player = new Audio();
+let showPron = localStorage.getItem("chii_show_pron") !== "0";
 let activeDone = {};
 LINES.forEach(l => {
   activeDone[l.id] = localStorage.getItem("chii_done_" + l.id) === "1";
@@ -528,7 +560,7 @@ function renderStudy() {
         '<span class="ts-tag">영상 ' + l.ts + '</span>' +
       '</div>' +
       '<div class="jp-text">' + l.jp + '</div>' +
-      '<div class="ko-pron">' + l.pron + '</div>' +
+      (showPron ? '<div class="ko-pron">' + l.pron + '</div>' : '') +
       '<div class="ko-mean">' + l.ko + '</div>' +
       '<div class="tip">' + l.tip + '</div>' +
       '<div class="controls">' +
@@ -591,10 +623,23 @@ function renderQuiz() {
   });
 }
 
+function updatePronBtn() {
+  const b = document.getElementById("btnPronToggle");
+  b.textContent = showPron ? "한글 발음 ON" : "한글 발음 OFF";
+  b.classList.toggle("off", !showPron);
+}
+document.getElementById("btnPronToggle").addEventListener("click", () => {
+  showPron = !showPron;
+  localStorage.setItem("chii_show_pron", showPron ? "1" : "0");
+  updatePronBtn();
+  renderStudy();
+});
+
 document.getElementById("tabStudy").addEventListener("click", () => {
   document.getElementById("tabStudy").classList.add("active");
   document.getElementById("tabQuiz").classList.remove("active");
   document.getElementById("panelStudy").classList.remove("hidden");
+  document.getElementById("pronToggleRow").classList.remove("hidden");
   document.getElementById("panelQuiz").classList.add("hidden");
 });
 document.getElementById("tabQuiz").addEventListener("click", () => {
@@ -602,8 +647,10 @@ document.getElementById("tabQuiz").addEventListener("click", () => {
   document.getElementById("tabStudy").classList.remove("active");
   document.getElementById("panelQuiz").classList.remove("hidden");
   document.getElementById("panelStudy").classList.add("hidden");
+  document.getElementById("pronToggleRow").classList.add("hidden");
 });
 
+updatePronBtn();
 renderStudy();
 renderQuiz();
 updateProgress();
