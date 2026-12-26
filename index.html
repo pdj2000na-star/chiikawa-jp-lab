@@ -399,10 +399,14 @@
 .footer-yt-btn.hidden{display:none!important}
 
 
-.unified-prog-box{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;margin:10px 0;border-radius:14px;border:1.5px solid #eadcc2;background:#fffaf0;color:#4e3b2d}
+.unified-prog-box{display:flex;flex-direction:column;gap:8px;padding:10px 14px;margin:10px 0;border-radius:14px;border:1.5px solid #eadcc2;background:#fffaf0;color:#6e5643}
 .unified-prog-box.bottom{margin:14px 0 6px}
-.up-label{font-size:13px;font-weight:700;color:#7a6250}
-.up-val{font-size:14px;font-weight:800;color:#d97706}
+.up-head{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%}
+.up-label{font-size:13px;font-weight:700;color:#6e5643}
+.up-val{font-size:13.5px;font-weight:800;color:#d97706}
+.up-chips{display:flex;flex-wrap:wrap;gap:6px;width:100%}
+.up-chip{min-width:28px;height:26px;padding:0 7px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;border:1.5px solid #e2d3b8;background:#ffffff;color:#9a8470}
+.up-chip.on{background:#f59e0b;border-color:#d97706;color:#ffffff}
 
 </style>
 <link rel="manifest" href="manifest.json">
@@ -504,8 +508,8 @@
   </section>
 
   <div class="unified-prog-box" id="progBoxTop">
-    <span class="up-label">학습 진행률</span>
-    <span class="up-val" id="progNumTop">0 / 5 (0%)</span>
+    <div class="up-head"><span class="up-label">학습 진행률</span><span class="up-val" id="progNumTop">0 / 5 (0%)</span></div>
+    <div class="up-chips" id="progChipsTop"></div>
   </div>
 
   <div class="tabs">
@@ -537,18 +541,17 @@
   </div>
 <main id="panelStudy" class="list"></main>
   <div class="unified-prog-box bottom" id="progBoxBottom">
-    <span class="up-label">학습 진행률</span>
-    <span class="up-val" id="progNumBottom">0 / 5 (0%)</span>
-  </div>
+      <div class="up-head"><span class="up-label">학습 진행률</span><span class="up-val" id="progNumBottom">0 / 5 (0%)</span></div>
+      <div class="up-chips" id="progChipsBottom"></div>
+    </div>
   <main id="panelQuiz" class="hidden"></main>
 
   <section class="footer-box">
-    <div style="font-size:13.5px; color:var(--muted);">5문장을 다 읽었다면 다음 이야기도 열어 보세요!</div>
+    
     <div class="footer-btn-row">
-      <a class="footer-yt-btn hidden" id="ytLinkD1" href="https://www.youtube.com/watch?v=cE8wVmwY7VY" target="_blank" rel="noopener">유튜브에서 보기</a>
-      <a class="footer-yt-btn" id="ytLinkD2" href="https://www.youtube.com/watch?v=i6d3K6ln-d4" target="_blank" rel="noopener">유튜브에서 보기</a>
+      <a class="footer-yt-btn hidden" id="ytLinkD1" href="https://www.youtube.com/watch?v=cE8wVmwY7VY" target="_blank" rel="noopener">이번 영상 유튜브에서 보기</a>
+      <a class="footer-yt-btn" id="ytLinkD2" href="https://www.youtube.com/watch?v=i6d3K6ln-d4" target="_blank" rel="noopener">이번 영상 유튜브에서 보기</a>
     </div>
-    <a class="cta" href="prompt:치이카와 일본어 랩 다음 회차(DAY 3)도 만들어서 추가해줘.">+ 다음 회차 추가 부탁하기</a>
     <p class="note">음성은 따라 말하기 쉽도록 또렷한 AI 목소리로 제작했고, 실제 대사는 원본 유튜브(0:02~0:59) 자막 기준이에요.</p>
   </section>
 </div>
@@ -665,6 +668,11 @@ function updateProgress() {
   const t2 = document.getElementById("progNumBottom");
   if (t1) t1.textContent = txt;
   if (t2) t2.textContent = txt;
+  const chipsHtml = LINES.map((l, i) => '<span class="up-chip' + (activeDone[l.id] ? ' on' : '') + '">' + (i + 1) + '</span>').join('');
+  const c1 = document.getElementById("progChipsTop");
+  const c2 = document.getElementById("progChipsBottom");
+  if (c1) c1.innerHTML = chipsHtml;
+  if (c2) c2.innerHTML = chipsHtml;
 }
 
 function renderStudy() {
