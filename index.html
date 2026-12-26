@@ -398,6 +398,12 @@
 .footer-yt-btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 14px;border-radius:12px;border:1.5px solid #eadcc2;background:#fffaf0;color:#4e3b2d;text-decoration:none;font-size:13px;font-weight:700}
 .footer-yt-btn.hidden{display:none!important}
 
+
+.unified-prog-box{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;margin:10px 0;border-radius:14px;border:1.5px solid #eadcc2;background:#fffaf0;color:#4e3b2d}
+.unified-prog-box.bottom{margin:14px 0 6px}
+.up-label{font-size:13px;font-weight:700;color:#7a6250}
+.up-val{font-size:14px;font-weight:800;color:#d97706}
+
 </style>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#FFFBF4">
@@ -495,11 +501,12 @@
     <span class="ep-chip" id="dayChip">DAY 2 · 공식 애니메이션 제2화</span>
     <h2 class="ep-title">チャリメラ / チャルメラ (차리메라 / 차루메라)</h2>
     <p class="ep-desc">제1화는 의성어가 대부분이라, 하치와레가 쉬운 초급 문장을 또렷하게 말하는 제5화로 시작해요. 원본 영상의 실제 일본어 대사 5문장입니다.</p>
-    <div class="progress-row">
-      <div class="stars" id="starsRow"></div>
-      <div class="progress-text" id="progressText">오늘의 별을 모아 보세요!</div>
-    </div>
   </section>
+
+  <div class="unified-prog-box" id="progBoxTop">
+    <span class="up-label">학습 진행률</span>
+    <span class="up-val" id="progNumTop">0 / 5 (0%)</span>
+  </div>
 
   <div class="tabs">
     <button class="tab active" id="tabStudy" type="button">오늘의 5문장</button>
@@ -529,6 +536,10 @@
     <button class="pron-toggle" id="btnPronToggle" type="button">한글 발음 ON</button>
   </div>
 <main id="panelStudy" class="list"></main>
+  <div class="unified-prog-box bottom" id="progBoxBottom">
+    <span class="up-label">학습 진행률</span>
+    <span class="up-val" id="progNumBottom">0 / 5 (0%)</span>
+  </div>
   <main id="panelQuiz" class="hidden"></main>
 
   <section class="footer-box">
@@ -644,20 +655,16 @@ function playAudio(src, rate) {
 }
 
 function updateProgress() {
+  const total = LINES.length || 5;
   const count = LINES.filter(l => activeDone[l.id]).length;
-  document.getElementById("starPill").textContent = "별 " + count + " / 5";
-  const row = document.getElementById("starsRow");
-  row.innerHTML = "";
-  for (let i = 0; i < 5; i++) {
-    const s = document.createElement("span");
-    s.className = "star-slot" + (i < count ? " on" : "");
-    s.textContent = "⭐";
-    row.appendChild(s);
-  }
-  const msg = document.getElementById("progressText");
-  if (count === 0) msg.textContent = "오늘의 별을 모아 보세요!";
-  else if (count < 5) msg.textContent = (5 - count) + "개만 더 읽으면 완성!";
-  else msg.textContent = "와! 오늘 5문장 다 완료했어요!";
+  const pct = Math.round((count / total) * 100);
+  const txt = count + " / " + total + " (" + pct + "%)";
+  const sp = document.getElementById("starPill");
+  if (sp) sp.textContent = count + " / " + total;
+  const t1 = document.getElementById("progNumTop");
+  const t2 = document.getElementById("progNumBottom");
+  if (t1) t1.textContent = txt;
+  if (t2) t2.textContent = txt;
 }
 
 function renderStudy() {
@@ -750,7 +757,7 @@ document.getElementById("btnPronToggle").addEventListener("click", () => {
 document.getElementById("tabStudy").addEventListener("click", () => {
   document.getElementById("tabStudy").classList.add("active");
   document.getElementById("tabQuiz").classList.remove("active");
-  document.getElementById("panelStudy").classList.remove("hidden");
+  document.getElementById("panelStudy").classList.remove("hidden"); const pb = document.getElementById("progBoxBottom"); if (pb) pb.classList.remove("hidden");
   document.getElementById("pronToggleRow").classList.remove("hidden");
   document.getElementById("panelQuiz").classList.add("hidden");
 });
@@ -758,7 +765,7 @@ document.getElementById("tabQuiz").addEventListener("click", () => {
   document.getElementById("tabQuiz").classList.add("active");
   document.getElementById("tabStudy").classList.remove("active");
   document.getElementById("panelQuiz").classList.remove("hidden");
-  document.getElementById("panelStudy").classList.add("hidden");
+  document.getElementById("panelStudy").classList.add("hidden"); const pb = document.getElementById("progBoxBottom"); if (pb) pb.classList.add("hidden");
   document.getElementById("pronToggleRow").classList.add("hidden");
 });
 
@@ -836,7 +843,7 @@ function applyChiikawaDay(idx){
   QUIZZES.length = 0; d.quizzes.forEach(x => QUIZZES.push(x));
   for (const k in activeDone) delete activeDone[k];
   d.lines.forEach(l => { activeDone[l.id] = localStorage.getItem("chii_done_" + l.id) === "1"; });
-  if (typeof renderStars === "function") renderStars();
+  if (typeof updateProgress === "function") updateProgress();
   if (typeof renderStudy === "function") renderStudy();
   if (typeof renderQuiz === "function") renderQuiz();
   renderDaySelect();
@@ -926,7 +933,8 @@ function startYtLoopWatch() {
     if (!ytLoopOn || !ytActiveSeg || !ytReady || !ytPlayer || !ytPlayer.getPlayerState) return;
     if (ytPlayer.getPlayerState() !== 1) return;
     const t = ytPlayer.getCurrentTime();
-    if (t >= ytActiveSeg[1] || t < ytActiveSeg[0] - 1.0) ytPlayer.seekTo(ytActiveSeg[0], true);
+    if (Date.now() < (window.__ytManualUntil || 0)) return;
+    if (t >= ytActiveSeg[1]) ytPlayer.seekTo(ytActiveSeg[0], true);
   }, 150);
 }
 
@@ -974,13 +982,27 @@ document.querySelectorAll("[data-ytspeed]").forEach(btn => {
 });
 document.getElementById("ytBack2").addEventListener("click", () => {
   if (ytReady && ytPlayer && ytPlayer.getCurrentTime) {
-    ytPlayer.seekTo(Math.max(0, ytPlayer.getCurrentTime() - 2), true);
+    const target = Math.max(0, ytPlayer.getCurrentTime() - 2);
+    window.__ytManualUntil = Date.now() + 3500;
+    if (ytActiveSeg && target < ytActiveSeg[0]) {
+      ytActiveSeg = [Math.floor(target), ytActiveSeg[1]];
+      const lb = document.getElementById("ytLoopSeg");
+      if (lb && ytLoopOn) lb.textContent = `🔁 선택 문장 구간 반복 ON (${ytActiveSeg[0]}s~${ytActiveSeg[1]}s)`;
+    }
+    ytPlayer.seekTo(target, true);
   }
 });
 document.getElementById("ytFwd2").addEventListener("click", () => {
   if (ytReady && ytPlayer && ytPlayer.getCurrentTime) {
     const dur = (ytPlayer.getDuration && ytPlayer.getDuration()) || 99999;
-    ytPlayer.seekTo(Math.min(dur, ytPlayer.getCurrentTime() + 2), true);
+    const target = Math.min(dur, ytPlayer.getCurrentTime() + 2);
+    window.__ytManualUntil = Date.now() + 3500;
+    if (ytActiveSeg && target >= ytActiveSeg[1]) {
+      ytActiveSeg = [ytActiveSeg[0], Math.ceil(target + 2)];
+      const lb = document.getElementById("ytLoopSeg");
+      if (lb && ytLoopOn) lb.textContent = `🔁 선택 문장 구간 반복 ON (${ytActiveSeg[0]}s~${ytActiveSeg[1]}s)`;
+    }
+    ytPlayer.seekTo(target, true);
   }
 });
 document.getElementById("ytTogglePlay").addEventListener("click", () => {
