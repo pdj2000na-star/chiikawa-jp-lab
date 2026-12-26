@@ -635,7 +635,7 @@ LINES.forEach(l => {
 });
 
 function playAudio(src, rate) {
-  if (typeof syncYtToKey === 'function') { const mm = (src||'').match(/(d1_\d+)/); if (mm) syncYtToKey(mm[1]); }
+  if (typeof syncYtToKey === 'function') { const mm = (src||'').match(/(d\d+_\d+)/); if (mm) syncYtToKey(mm[1]); }
   player.pause();
   player.src = src;
   player.playbackRate = rate;
@@ -904,6 +904,8 @@ let ytLoopTimer = null;
 const YT_SEGS = {"d1_01":[2,13],"d1_02":[13,25],"d1_03":[25,36],"d1_04":[36,48],"d1_05":[48,59],"d2_01":[3,9],"d2_02":[15,19],"d2_03":[26,30],"d2_04":[36,42],"d2_05":[42,47]};
 
 function stopCardAudio() {
+  try { if (typeof stopChiiPlayAll === 'function') stopChiiPlayAll(); } catch (e) {}
+  try { if (typeof audio !== 'undefined' && audio) audio.pause(); } catch (e) {}
   try { if (typeof player !== 'undefined' && player) player.pause(); } catch (e) {}
 }
 
