@@ -390,6 +390,14 @@
 .ep-dd-nav:disabled{opacity:.35;cursor:default}
 .ep-dd-sel{flex:1;min-width:0;height:38px;padding:0 12px;border-radius:12px;border:1.5px solid #eadcc2;background:#fffaf0;color:#3d2f24;font-size:13.5px;font-weight:700;font-family:inherit;outline:none}
 
+
+.study-ctrl-row{display:flex;align-items:center;justify-content:center;gap:8px;margin:10px 0 12px;flex-wrap:wrap}
+.play-all-btn{border:1.5px solid #f0b23a;background:#fff4d8;color:#7a4b00;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:800;cursor:pointer;font-family:inherit}
+.play-all-btn.playing{background:#f0b23a;color:#fff}
+.footer-btn-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;margin-top:10px}
+.footer-yt-btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 14px;border-radius:12px;border:1.5px solid #eadcc2;background:#fffaf0;color:#4e3b2d;text-decoration:none;font-size:13px;font-weight:700}
+.footer-yt-btn.hidden{display:none!important}
+
 </style>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#FFFBF4">
@@ -487,10 +495,6 @@
     <span class="ep-chip" id="dayChip">DAY 2 · 공식 애니메이션 제2화</span>
     <h2 class="ep-title">チャリメラ / チャルメラ (차리메라 / 차루메라)</h2>
     <p class="ep-desc">제1화는 의성어가 대부분이라, 하치와레가 쉬운 초급 문장을 또렷하게 말하는 제5화로 시작해요. 원본 영상의 실제 일본어 대사 5문장입니다.</p>
-    <div class="hero-actions">
-      <a class="yt-btn hidden" id="ytLinkD1" href="https://www.youtube.com/watch?v=cE8wVmwY7VY" target="_blank" rel="noopener">▶ 공식 유튜브 영상 보기 (1:30)</a>
-      <a class="yt-btn" id="ytLinkD2" href="https://www.youtube.com/watch?v=i6d3K6ln-d4" target="_blank" rel="noopener">▶ 공식 유튜브 영상 보기 (1:30)</a>
-    </div>
     <div class="progress-row">
       <div class="stars" id="starsRow"></div>
       <div class="progress-text" id="progressText">오늘의 별을 모아 보세요!</div>
@@ -500,10 +504,6 @@
   <div class="tabs">
     <button class="tab active" id="tabStudy" type="button">오늘의 5문장</button>
     <button class="tab" id="tabQuiz" type="button">작은 퀴즈 (3문제)</button>
-  </div>
-
-  <div class="pron-toggle-row" id="pronToggleRow">
-    <button class="pron-toggle" id="btnPronToggle" type="button">한글 발음 ON</button>
   </div>
   <div class="yt-embed-card" id="ytEmbedCard">
   <div class="yt-frame-wrap"><div id="ytPlayer"></div></div>
@@ -523,12 +523,21 @@
     <button class="yt-btn-sm active" id="ytLoopSeg" type="button" style="width:100%;">🔁 선택 문장 구간 반복 ON</button>
   </div>
 </div>
+
+  <div class="study-ctrl-row" id="pronToggleRow">
+    <button class="play-all-btn" id="btnChiiPlayAll" type="button">▶ 전체 듣기</button>
+    <button class="pron-toggle" id="btnPronToggle" type="button">한글 발음 ON</button>
+  </div>
 <main id="panelStudy" class="list"></main>
   <main id="panelQuiz" class="hidden"></main>
 
   <section class="footer-box">
     <div style="font-size:13.5px; color:var(--muted);">5문장을 다 읽었다면 다음 이야기도 열어 보세요!</div>
-    <a class="cta" href="prompt:치이카와 일본어 랩 DAY 2 (공식 영상 실제 대사 5문장)도 만들어서 추가해줘.">+ DAY 2 추가 부탁하기</a>
+    <div class="footer-btn-row">
+      <a class="footer-yt-btn hidden" id="ytLinkD1" href="https://www.youtube.com/watch?v=cE8wVmwY7VY" target="_blank" rel="noopener">유튜브에서 보기</a>
+      <a class="footer-yt-btn" id="ytLinkD2" href="https://www.youtube.com/watch?v=i6d3K6ln-d4" target="_blank" rel="noopener">유튜브에서 보기</a>
+    </div>
+    <a class="cta" href="prompt:치이카와 일본어 랩 다음 회차(DAY 3)도 만들어서 추가해줘.">+ 다음 회차 추가 부탁하기</a>
     <p class="note">음성은 따라 말하기 쉽도록 또렷한 AI 목소리로 제작했고, 실제 대사는 원본 유튜브(0:02~0:59) 자막 기준이에요.</p>
   </section>
 </div>
@@ -842,6 +851,45 @@ function applyChiikawaDay(idx){
 daySelect.addEventListener("change", () => applyChiikawaDay(Number(daySelect.value)));
 btnPrevDay.addEventListener("click", () => applyChiikawaDay(currentDayIdx - 1));
 btnNextDay.addEventListener("click", () => applyChiikawaDay(currentDayIdx + 1));
+
+
+let chiiPlayAllOn = false;
+let chiiPlayAllIdx = 0;
+const btnChiiPlayAll = document.getElementById("btnChiiPlayAll");
+function stopChiiPlayAll(){
+  chiiPlayAllOn = false;
+  if (btnChiiPlayAll){
+    btnChiiPlayAll.classList.remove("playing");
+    btnChiiPlayAll.textContent = "▶ 전체 듣기";
+  }
+}
+function playChiiSeq(idx){
+  if (!chiiPlayAllOn) return;
+  if (idx >= LINES.length){ stopChiiPlayAll(); return; }
+  chiiPlayAllIdx = idx;
+  if (typeof ytPlayer !== "undefined" && ytPlayer && typeof ytPlayer.pauseVideo === "function"){
+    try { ytPlayer.pauseVideo(); } catch(e){}
+  }
+  const line = LINES[idx];
+  const a = (typeof audio !== "undefined" ? audio : new Audio());
+  a.src = line.audio;
+  a.onended = () => { if (chiiPlayAllOn) playChiiSeq(idx + 1); };
+  a.onerror = () => { if (chiiPlayAllOn) playChiiSeq(idx + 1); };
+  a.play().catch(() => stopChiiPlayAll());
+}
+if (btnChiiPlayAll){
+  btnChiiPlayAll.addEventListener("click", () => {
+    if (chiiPlayAllOn){
+      stopChiiPlayAll();
+      if (typeof audio !== "undefined") try { audio.pause(); } catch(e){}
+      return;
+    }
+    chiiPlayAllOn = true;
+    btnChiiPlayAll.classList.add("playing");
+    btnChiiPlayAll.textContent = "⏸ 재생 멈추기";
+    playChiiSeq(0);
+  });
+}
 
 applyChiikawaDay(CHII_DAYS.length - 1);
 updateProgress();
