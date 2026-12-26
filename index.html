@@ -1,0 +1,612 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>치이카와 일본어 랩</title>
+<style>
+  :root {
+    --bg: #FFFBF4;
+    --paper: #FFFFFF;
+    --soft-blue: #EBF5FF;
+    --blue-line: #B8D9F8;
+    --blue-ink: #2B5D8E;
+    --soft-pink: #FFF0F3;
+    --pink-accent: #E87D95;
+    --soft-yellow: #FFF6DC;
+    --yellow-line: #F2D785;
+    --ink: #3D3530;
+    --muted: #7C7068;
+    --line: #EFE6DA;
+    --ok: #3B8C66;
+    --ok-bg: #EBF7F1;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.5;
+  }
+  body {
+    background-image:
+      radial-gradient(circle at 12% 8%, #FFF0F3 0, #FFF0F3 72px, transparent 73px),
+      radial-gradient(circle at 90% 14%, #EBF5FF 0, #EBF5FF 92px, transparent 93px),
+      radial-gradient(circle at 85% 92%, #FFF6DC 0, #FFF6DC 80px, transparent 81px);
+    background-attachment: fixed;
+  }
+  .wrap {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 18px 16px calc(36px + env(safe-area-inset-bottom));
+  }
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .title {
+    margin: 0;
+    font-family: Jua, Pretendard, sans-serif;
+    font-size: 24px;
+    font-weight: 400;
+    color: var(--ink);
+    letter-spacing: -0.2px;
+  }
+  .sub {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .star-pill {
+    flex-shrink: 0;
+    background: var(--soft-yellow);
+    border: 1.5px solid var(--yellow-line);
+    border-radius: 999px;
+    padding: 7px 14px;
+    font-family: Jua, Pretendard, sans-serif;
+    font-size: 15px;
+    color: #8A6512;
+  }
+  .hero {
+    background: var(--paper);
+    border: 1.5px solid var(--line);
+    border-radius: 20px;
+    padding: 16px;
+    margin-bottom: 16px;
+    box-shadow: 0 4px 14px rgba(120, 95, 70, 0.05);
+  }
+  .ep-chip {
+    display: inline-block;
+    background: var(--soft-blue);
+    color: var(--blue-ink);
+    border: 1px solid var(--blue-line);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 12.5px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .ep-title {
+    margin: 0 0 6px;
+    font-family: Jua, Pretendard, sans-serif;
+    font-size: 19px;
+    font-weight: 400;
+  }
+  .ep-desc {
+    margin: 0 0 12px;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .yt-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 14px;
+    background: var(--soft-pink);
+    color: #9E334E;
+    border: 1.5px solid #F3C4D0;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .progress-row {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .stars {
+    display: flex;
+    gap: 6px;
+    font-size: 20px;
+  }
+  .star-slot {
+    opacity: 0.25;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+  .star-slot.on {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+  .progress-text {
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .tab {
+    min-height: 46px;
+    border-radius: 14px;
+    border: 1.5px solid var(--line);
+    background: var(--paper);
+    color: var(--muted);
+    font-family: Jua, Pretendard, sans-serif;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  .tab.active {
+    background: var(--soft-blue);
+    border-color: var(--blue-line);
+    color: var(--blue-ink);
+  }
+  .list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .card {
+    background: var(--paper);
+    border: 1.5px solid var(--line);
+    border-radius: 20px;
+    padding: 16px;
+    box-shadow: 0 3px 10px rgba(120, 95, 70, 0.04);
+  }
+  .card.done {
+    border-color: #B6DEC9;
+    background: #FCFFFD;
+  }
+  .card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .num-tag {
+    font-family: Jua, Pretendard, sans-serif;
+    font-size: 14px;
+    color: var(--blue-ink);
+    background: var(--soft-blue);
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .ts-tag {
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .jp-text {
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.45;
+    color: var(--ink);
+    margin: 2px 0 6px;
+    letter-spacing: 0.2px;
+  }
+  .ko-pron {
+    font-size: 15px;
+    font-weight: 600;
+    color: #9E334E;
+    margin-bottom: 4px;
+  }
+  .ko-mean {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+  .tip {
+    font-size: 13.5px;
+    color: var(--muted);
+    background: #FAF6F0;
+    border-radius: 12px;
+    padding: 8px 11px;
+    margin-bottom: 12px;
+  }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .btn {
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 12px;
+    border: 1.5px solid var(--line);
+    background: #FFFFFF;
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-play {
+    background: var(--soft-blue);
+    border-color: var(--blue-line);
+    color: var(--blue-ink);
+  }
+  .btn-slow {
+    background: var(--soft-yellow);
+    border-color: var(--yellow-line);
+    color: #8A6512;
+  }
+  .btn-done {
+    margin-left: auto;
+    background: #FFFFFF;
+  }
+  .btn-done.on {
+    background: var(--ok-bg);
+    border-color: #9AD2B5;
+    color: var(--ok);
+  }
+  .hidden { display: none !important; }
+  .quiz-card {
+    background: var(--paper);
+    border: 1.5px solid var(--line);
+    border-radius: 20px;
+    padding: 16px;
+    margin-bottom: 12px;
+  }
+  .quiz-q {
+    font-family: Jua, Pretendard, sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+    margin: 0 0 12px;
+  }
+  .quiz-opts {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .opt-btn {
+    min-height: 46px;
+    padding: 10px 14px;
+    text-align: left;
+    border-radius: 12px;
+    border: 1.5px solid var(--line);
+    background: #FFFDF9;
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .opt-btn.right {
+    background: var(--ok-bg);
+    border-color: #7AC19D;
+    color: var(--ok);
+  }
+  .opt-btn.wrong {
+    background: #FFF1F1;
+    border-color: #E7A2A2;
+    color: #A13A3A;
+  }
+  .quiz-msg {
+    margin-top: 8px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--muted);
+    min-height: 20px;
+  }
+  .footer-box {
+    margin-top: 18px;
+    background: var(--paper);
+    border: 1.5px dashed var(--line);
+    border-radius: 18px;
+    padding: 14px;
+    text-align: center;
+  }
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 18px;
+    border-radius: 14px;
+    background: var(--soft-blue);
+    border: 1.5px solid var(--blue-line);
+    color: var(--blue-ink);
+    text-decoration: none;
+    font-family: Jua, Pretendard, sans-serif;
+    font-size: 15.5px;
+    margin-top: 6px;
+  }
+  .note {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin: 10px 0 0;
+  }
+</style>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#FFFBF4">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div>
+        <h1 class="title">치이카와 일본어 랩</h1>
+        <div class="sub">아이와 함께 하루 딱 5문장</div>
+      </div>
+    </div>
+    <div class="star-pill" id="starPill">별 0 / 5</div>
+  </header>
+
+  <section class="hero">
+    <span class="ep-chip">DAY 1 · 공식 애니메이션 제5화</span>
+    <h2 class="ep-title">チャリメラ / チャルメラ (차리메라 / 차루메라)</h2>
+    <p class="ep-desc">제1화는 의성어가 대부분이라, 하치와레가 쉬운 초급 문장을 또렷하게 말하는 제5화로 시작해요. 원본 영상의 실제 일본어 대사 5문장입니다.</p>
+    <div class="hero-actions">
+      <a class="yt-btn" href="https://www.youtube.com/watch?v=cE8wVmwY7VY" target="_blank" rel="noopener">▶ 공식 유튜브 영상 보기 (1:30)</a>
+    </div>
+    <div class="progress-row">
+      <div class="stars" id="starsRow"></div>
+      <div class="progress-text" id="progressText">오늘의 별을 모아 보세요!</div>
+    </div>
+  </section>
+
+  <div class="tabs">
+    <button class="tab active" id="tabStudy" type="button">오늘의 5문장</button>
+    <button class="tab" id="tabQuiz" type="button">작은 퀴즈 (3문제)</button>
+  </div>
+
+  <main id="panelStudy" class="list"></main>
+  <main id="panelQuiz" class="hidden"></main>
+
+  <section class="footer-box">
+    <div style="font-size:13.5px; color:var(--muted);">5문장을 다 읽었다면 다음 이야기도 열어 보세요!</div>
+    <a class="cta" href="prompt:치이카와 일본어 랩 DAY 2 (공식 영상 실제 대사 5문장)도 만들어서 추가해줘.">+ DAY 2 추가 부탁하기</a>
+    <p class="note">음성은 따라 말하기 쉽도록 또렷한 AI 목소리로 제작했고, 실제 대사는 원본 유튜브(0:02~0:59) 자막 기준이에요.</p>
+  </section>
+</div>
+
+<script>
+const LINES = [
+  {
+    id: "d1_01",
+    no: 1,
+    ts: "0:02",
+    who: "하치와레",
+    jp: "ねえ、ねえ、ねえ！",
+    pron: "네- 네- 네-",
+    ko: "있잖아, 있잖아, 있잖아!",
+    tip: "친구에게 말 걸 때 제일 먼저 쓰는 말이에요. 살짝 늘여 말하면 더 귀여워요.",
+    audio: "audio/d1_01.mp3"
+  },
+  {
+    id: "d1_02",
+    no: 2,
+    ts: "0:05",
+    who: "하치와레",
+    jp: "チャリメラ、食べる？",
+    pron: "챠리메라, 타베루?",
+    ko: "차리메라 먹을래?",
+    tip: "'타베루?(먹을래?)'는 끝만 올려 말하면 질문이 돼요. 원래 이름은 チャルメラ인데 하치와레가 귀엽게 잘못 읽었어요!",
+    audio: "audio/d1_02.mp3"
+  },
+  {
+    id: "d1_03",
+    no: 3,
+    ts: "0:15",
+    who: "하치와레",
+    jp: "食べよ、ねっ？ 作るね！",
+    pron: "타베요, 네? 츠쿠루네!",
+    ko: "먹자, 응? 내가 만들어 줄게!",
+    tip: "'타베요'는 같이 먹자, '츠쿠루네'는 내가 만들게라는 다정한 친구 말투예요.",
+    audio: "audio/d1_03.mp3"
+  },
+  {
+    id: "d1_04",
+    no: 4,
+    ts: "0:23",
+    who: "하치와레",
+    jp: "具、なくてもさ、おいしいよね。",
+    pron: "구, 나쿠테모사, 오이시이요네.",
+    ko: "건더기가 없어도 말이야, 맛있지.",
+    tip: "'오이시이(맛있다)' 뒤에 '요네'를 붙이면 '그렇지?' 하고 공감할 때 쓰는 말이에요.",
+    audio: "audio/d1_04.mp3"
+  },
+  {
+    id: "d1_05",
+    no: 5,
+    ts: "0:57",
+    who: "하치와레",
+    jp: "チャルメラ、最高！",
+    pron: "챠루메라, 사이코-!",
+    ko: "차루메라, 최고!",
+    tip: "드디어 맞는 이름으로 불렀어요! '사이코-'는 기분 좋을 때 외치는 말이에요.",
+    audio: "audio/d1_05.mp3"
+  }
+];
+
+const QUIZZES = [
+  {
+    id: "q1",
+    q: "1. 친구에게 \"먹을래?\" 하고 물어볼 때는?",
+    opts: ["食べる？ (타베루?)", "最高！ (사이코-!)", "ねえ (네-)"],
+    ans: 0,
+    ok: "딩동댕! 끝을 올려 말하면 '먹을래?'가 돼요."
+  },
+  {
+    id: "q2",
+    q: "2. \"맛있지!\" 하고 공감할 때 쓰는 표현은?",
+    opts: ["作るね (츠쿠루네)", "おいしいよね (오이시이요네)", "食べよ (타베요)"],
+    ans: 1,
+    ok: "참 잘했어요! '요네'를 붙이면 맞장구 느낌이 나요."
+  },
+  {
+    id: "q3",
+    q: "3. 기분이 엄청 좋을 때 외치는 \"최고!\"는?",
+    opts: ["ねえねえ (네에네에)", "食べる？ (타베루?)", "最高！ (사이코-!)"],
+    ans: 2,
+    ok: "별 스티커 획득! 오늘 퀴즈 모두 클리어!"
+  }
+];
+
+const player = new Audio();
+let activeDone = {};
+LINES.forEach(l => {
+  activeDone[l.id] = localStorage.getItem("chii_done_" + l.id) === "1";
+});
+
+function playAudio(src, rate) {
+  player.pause();
+  player.src = src;
+  player.playbackRate = rate;
+  player.currentTime = 0;
+  player.play().catch(() => {});
+}
+
+function updateProgress() {
+  const count = LINES.filter(l => activeDone[l.id]).length;
+  document.getElementById("starPill").textContent = "별 " + count + " / 5";
+  const row = document.getElementById("starsRow");
+  row.innerHTML = "";
+  for (let i = 0; i < 5; i++) {
+    const s = document.createElement("span");
+    s.className = "star-slot" + (i < count ? " on" : "");
+    s.textContent = "⭐";
+    row.appendChild(s);
+  }
+  const msg = document.getElementById("progressText");
+  if (count === 0) msg.textContent = "오늘의 별을 모아 보세요!";
+  else if (count < 5) msg.textContent = (5 - count) + "개만 더 읽으면 완성!";
+  else msg.textContent = "와! 오늘 5문장 다 완료했어요!";
+}
+
+function renderStudy() {
+  const box = document.getElementById("panelStudy");
+  box.innerHTML = "";
+  LINES.forEach(l => {
+    const card = document.createElement("article");
+    card.className = "card" + (activeDone[l.id] ? " done" : "");
+    card.innerHTML =
+      '<div class="card-top">' +
+        '<span class="num-tag">' + l.no + '번 · ' + l.who + '</span>' +
+        '<span class="ts-tag">영상 ' + l.ts + '</span>' +
+      '</div>' +
+      '<div class="jp-text">' + l.jp + '</div>' +
+      '<div class="ko-pron">' + l.pron + '</div>' +
+      '<div class="ko-mean">' + l.ko + '</div>' +
+      '<div class="tip">' + l.tip + '</div>' +
+      '<div class="controls">' +
+        '<button class="btn btn-play" type="button">🔊 듣기</button>' +
+        '<button class="btn btn-slow" type="button">🐢 천천히</button>' +
+        '<button class="btn btn-done' + (activeDone[l.id] ? ' on' : '') + '" type="button">' + (activeDone[l.id] ? '⭐ 완료!' : '☆ 읽었어요') + '</button>' +
+      '</div>';
+    const [bPlay, bSlow, bDone] = card.querySelectorAll("button");
+    bPlay.addEventListener("click", () => playAudio(l.audio, 1.0));
+    bSlow.addEventListener("click", () => playAudio(l.audio, 0.75));
+    bDone.addEventListener("click", () => {
+      activeDone[l.id] = !activeDone[l.id];
+      localStorage.setItem("chii_done_" + l.id, activeDone[l.id] ? "1" : "0");
+      renderStudy();
+      updateProgress();
+    });
+    box.appendChild(card);
+  });
+}
+
+function renderQuiz() {
+  const box = document.getElementById("panelQuiz");
+  box.innerHTML = "";
+  QUIZZES.forEach(q => {
+    const saved = localStorage.getItem("chii_quiz_" + q.id);
+    const card = document.createElement("article");
+    card.className = "quiz-card";
+    const h = document.createElement("h3");
+    h.className = "quiz-q";
+    h.textContent = q.q;
+    card.appendChild(h);
+
+    const opts = document.createElement("div");
+    opts.className = "quiz-opts";
+    const msg = document.createElement("div");
+    msg.className = "quiz-msg";
+    if (saved === "ok") msg.textContent = q.ok;
+
+    q.opts.forEach((txt, idx) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "opt-btn" + (saved === "ok" && idx === q.ans ? " right" : "");
+      b.textContent = txt;
+      b.addEventListener("click", () => {
+        opts.querySelectorAll(".opt-btn").forEach(el => el.classList.remove("right", "wrong"));
+        if (idx === q.ans) {
+          b.classList.add("right");
+          msg.textContent = q.ok;
+          localStorage.setItem("chii_quiz_" + q.id, "ok");
+        } else {
+          b.classList.add("wrong");
+          msg.textContent = "앗, 다시 한 번 골라 볼까요?";
+        }
+      });
+      opts.appendChild(b);
+    });
+    card.appendChild(opts);
+    card.appendChild(msg);
+    box.appendChild(card);
+  });
+}
+
+document.getElementById("tabStudy").addEventListener("click", () => {
+  document.getElementById("tabStudy").classList.add("active");
+  document.getElementById("tabQuiz").classList.remove("active");
+  document.getElementById("panelStudy").classList.remove("hidden");
+  document.getElementById("panelQuiz").classList.add("hidden");
+});
+document.getElementById("tabQuiz").addEventListener("click", () => {
+  document.getElementById("tabQuiz").classList.add("active");
+  document.getElementById("tabStudy").classList.remove("active");
+  document.getElementById("panelQuiz").classList.remove("hidden");
+  document.getElementById("panelStudy").classList.add("hidden");
+});
+
+renderStudy();
+renderQuiz();
+updateProgress();
+</script>
+</body>
+</html>
