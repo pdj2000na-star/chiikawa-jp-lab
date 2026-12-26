@@ -840,12 +840,23 @@ function applyChiikawaDay(idx){
   if (typeof renderStudy === "function") renderStudy();
   if (typeof renderQuiz === "function") renderQuiz();
   renderDaySelect();
-  if (typeof ytReady !== "undefined" && ytReady && ytPlayer && ytPlayer.cueVideoById) {
-    ytActiveSeg = null;
-    ytPlayer.cueVideoById({ videoId: d.videoId, startSeconds: 0 });
-  }
   if (typeof YT_SEGS === "object") {
     for (const k in d.segs) YT_SEGS[k] = d.segs[k];
+  }
+  const firstId = d.lines && d.lines[0] ? d.lines[0].id : null;
+  if (firstId && typeof YT_SEGS === "object" && YT_SEGS[firstId]) {
+    ytActiveSeg = YT_SEGS[firstId];
+  } else {
+    ytActiveSeg = null;
+  }
+  const lb = document.getElementById("ytLoopSeg");
+  if (lb) {
+    lb.textContent = (typeof ytLoopOn !== "undefined" && ytLoopOn && ytActiveSeg)
+      ? `🔁 선택 문장 구간 반복 ON (${ytActiveSeg[0]}s~${ytActiveSeg[1]}s)`
+      : ((typeof ytLoopOn !== "undefined" && !ytLoopOn) ? "🔁 선택 문장 구간 반복 OFF" : "🔁 선택 문장 구간 반복 ON");
+  }
+  if (typeof ytReady !== "undefined" && ytReady && ytPlayer && ytPlayer.cueVideoById) {
+    ytPlayer.cueVideoById({ videoId: d.videoId, startSeconds: ytActiveSeg ? ytActiveSeg[0] : 0 });
   }
 }
 daySelect.addEventListener("change", () => applyChiikawaDay(Number(daySelect.value)));
@@ -898,10 +909,10 @@ updateProgress();
 <script>
 let ytPlayer = null;
 let ytReady = false;
-let ytLoopOn = true;
-let ytActiveSeg = null;
+var ytLoopOn = true;
+var ytActiveSeg = null;
 let ytLoopTimer = null;
-const YT_SEGS = {"d1_01":[2,13],"d1_02":[13,25],"d1_03":[25,36],"d1_04":[36,48],"d1_05":[48,59],"d2_01":[3,9],"d2_02":[15,19],"d2_03":[26,30],"d2_04":[36,42],"d2_05":[42,47]};
+window.YT_SEGS = window.YT_SEGS || {}; var YT_SEGS = {"d1_01":[2,13],"d1_02":[13,25],"d1_03":[25,36],"d1_04":[36,48],"d1_05":[48,59],"d2_01":[3,9],"d2_02":[15,19],"d2_03":[26,30],"d2_04":[36,42],"d2_05":[42,47]};
 
 function stopCardAudio() {
   try { if (typeof stopChiiPlayAll === 'function') stopChiiPlayAll(); } catch (e) {}
@@ -915,7 +926,7 @@ function startYtLoopWatch() {
     if (!ytLoopOn || !ytActiveSeg || !ytReady || !ytPlayer || !ytPlayer.getPlayerState) return;
     if (ytPlayer.getPlayerState() !== 1) return;
     const t = ytPlayer.getCurrentTime();
-    if (t >= ytActiveSeg[1]) ytPlayer.seekTo(ytActiveSeg[0], true);
+    if (t >= ytActiveSeg[1] || t < ytActiveSeg[0] - 1.0) ytPlayer.seekTo(ytActiveSeg[0], true);
   }, 150);
 }
 
@@ -942,16 +953,16 @@ function onYouTubeIframeAPIReady() {
 }
 
 function syncYtToKey(key) {
-  if (!ytReady || !ytPlayer) return;
   const seg = YT_SEGS[key];
   if (!seg) return;
   ytActiveSeg = seg;
+  const lb = document.getElementById("ytLoopSeg");
+  if (lb) lb.textContent = ytLoopOn ? `🔁 선택 문장 구간 반복 ON (${seg[0]}s~${seg[1]}s)` : "🔁 선택 문장 구간 반복 OFF";
+  if (!ytReady || !ytPlayer) return;
   try {
     ytPlayer.seekTo(seg[0], true);
     ytPlayer.pauseVideo();
   } catch (e) {}
-  const lb = document.getElementById("ytLoopSeg");
-  if (lb) lb.textContent = ytLoopOn ? `🔁 선택 문장 구간 반복 ON (${seg[0]}s~${seg[1]}s)` : "🔁 선택 문장 구간 반복 OFF";
 }
 
 document.querySelectorAll("[data-ytspeed]").forEach(btn => {
