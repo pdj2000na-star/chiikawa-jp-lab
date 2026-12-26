@@ -391,9 +391,9 @@
 .ep-dd-sel{flex:1;min-width:0;height:38px;padding:0 12px;border-radius:12px;border:1.5px solid #eadcc2;background:#fffaf0;color:#3d2f24;font-size:13.5px;font-weight:700;font-family:inherit;outline:none}
 
 
-.study-ctrl-row{display:flex;align-items:center;justify-content:center;gap:8px;margin:10px 0 12px;flex-wrap:wrap}
-.play-all-btn{border:1.5px solid #f0b23a;background:#fff4d8;color:#7a4b00;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:800;cursor:pointer;font-family:inherit}
-.play-all-btn.playing{background:#f0b23a;color:#fff}
+.study-ctrl-row{display:flex;align-items:center;justify-content:flex-start;gap:8px;margin:10px 0 12px;flex-wrap:wrap}
+.play-all-btn{border:1.5px solid #b7dbee;background:var(--soft-blue);color:#2d5c76;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:800;cursor:pointer;font-family:inherit}
+.play-all-btn.playing{background:#3b82b6;border-color:#3b82b6;color:#fff}
 .footer-btn-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;margin-top:10px}
 .footer-yt-btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 14px;border-radius:12px;border:1.5px solid #eadcc2;background:#fffaf0;color:#4e3b2d;text-decoration:none;font-size:13px;font-weight:700}
 .footer-yt-btn.hidden{display:none!important}
@@ -773,7 +773,7 @@ const CHII_DAYS = [
     chip: "DAY 1 · 공식 애니메이션 제5화",
     title: "チャリメラ / チャルメラ (차리메라 / 차루메라)",
     desc: "제1화는 의성어가 대부분이라, 하치와레가 쉬운 초급 문장을 또렷하게 말하는 제5화로 시작해요. 원본 영상의 실제 일본어 대사 5문장입니다.",
-    videoId: "i6d3K6ln-d4",
+    videoId: "cE8wVmwY7VY",
     linkId: "ytLinkD1",
     segs: {"d1_01":[2,13],"d1_02":[13,25],"d1_03":[25,36],"d1_04":[36,48],"d1_05":[48,59]},
     lines: null,
@@ -802,8 +802,8 @@ const CHII_DAYS = [
     ]
   }
 ];
-CHII_DAYS[0].lines = LINES;
-CHII_DAYS[0].quizzes = QUIZZES;
+CHII_DAYS[0].lines = CHII_D1_LINES.slice();
+CHII_DAYS[0].quizzes = CHII_D1_QUIZZES.slice();
 let currentDayIdx = CHII_DAYS.length - 1;
 const daySelect = document.getElementById("daySelect");
 const btnPrevDay = document.getElementById("btnPrevDay");
@@ -923,7 +923,7 @@ function stopYtLoopWatch() {
 
 function onYouTubeIframeAPIReady() {
   ytPlayer = new YT.Player("ytPlayer", {
-    videoId: "cE8wVmwY7VY",
+    videoId: "i6d3K6ln-d4",
     playerVars: { playsinline: 1, rel: 0, modestbranding: 1, start: 2 },
     events: {
       onReady: () => { ytReady = true; },
