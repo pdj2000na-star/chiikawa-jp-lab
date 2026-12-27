@@ -724,7 +724,7 @@ function renderQuiz() {
     opts.className = "quiz-opts";
     const msg = document.createElement("div");
     msg.className = "quiz-msg";
-    if (saved === "ok") msg.textContent = q.ok;
+    if (saved === "ok") msg.textContent = "🎉 정답이에요! " + (q.ok || q.exp || "");
 
     q.opts.forEach((txt, idx) => {
       const b = document.createElement("button");
@@ -735,11 +735,11 @@ function renderQuiz() {
         opts.querySelectorAll(".opt-btn").forEach(el => el.classList.remove("right", "wrong"));
         if (idx === q.ans) {
           b.classList.add("right");
-          msg.textContent = q.ok;
+          msg.textContent = "🎉 정답이에요! " + (q.ok || q.exp || "");
           localStorage.setItem("chii_quiz_" + q.id, "ok");
         } else {
           b.classList.add("wrong");
-          msg.textContent = "앗, 다시 한 번 골라 볼까요?";
+          msg.textContent = "💡 아쉬워요! 다시 한 번 골라 볼까요?";
         }
       });
       opts.appendChild(b);
@@ -762,7 +762,10 @@ document.getElementById("btnPronToggle").addEventListener("click", () => {
   renderStudy();
 });
 
+function chiiPauseAll(){ try{ if(typeof stopChiiPlayAll==="function") stopChiiPlayAll(); }catch(e){} try{ if(typeof player!=="undefined" && player) player.pause(); }catch(e){} try{ if(typeof ytReady!=="undefined" && ytReady && ytPlayer && ytPlayer.pauseVideo) ytPlayer.pauseVideo(); }catch(e){} }
 document.getElementById("tabStudy").addEventListener("click", () => {
+  chiiPauseAll();
+  const yc = document.getElementById("ytEmbedCard"); if (yc) yc.classList.remove("hidden");
   document.getElementById("tabStudy").classList.add("active");
   document.getElementById("tabQuiz").classList.remove("active");
   document.getElementById("panelStudy").classList.remove("hidden"); const pb = document.getElementById("progBoxBottom"); if (pb) pb.classList.remove("hidden");
@@ -770,6 +773,8 @@ document.getElementById("tabStudy").addEventListener("click", () => {
   document.getElementById("panelQuiz").classList.add("hidden");
 });
 document.getElementById("tabQuiz").addEventListener("click", () => {
+  chiiPauseAll();
+  const yc = document.getElementById("ytEmbedCard"); if (yc) yc.classList.add("hidden");
   document.getElementById("tabQuiz").classList.add("active");
   document.getElementById("tabStudy").classList.remove("active");
   document.getElementById("panelQuiz").classList.remove("hidden");
