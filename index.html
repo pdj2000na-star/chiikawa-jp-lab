@@ -482,6 +482,100 @@
     border-color: #F2A44D;
     color: #8C4A08;
   }
+/* === EP.04 Mini Lecture Bottom Sheet === */
+.lec-open-btn {
+  width: 100%; margin: 0 0 10px; border: 2px solid #eab308;
+  background: linear-gradient(135deg, #162622, #1f3932);
+  color: #fde047; border-radius: 13px; padding: 12px 14px;
+  font-size: 14px; font-weight: 800; cursor: pointer;
+  box-shadow: 0 6px 16px rgba(22, 38, 34, 0.24);
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+}
+.lec-open-btn.hidden { display: none !important; }
+.lec-modal {
+  position: fixed; inset: 0; z-index: 9999; background: rgba(0,0,0,0.74);
+  display: none; flex-direction: column; justify-content: flex-end;
+}
+.lec-modal.open { display: flex; }
+.lec-sheet {
+  background: #0e1715; color: #f5f2e8; border-top: 2px solid #fde047;
+  border-radius: 20px 20px 0 0; max-height: 90vh; overflow-y: auto;
+  padding: 14px 12px 32px; width: 100%; max-width: 680px; margin: 0 auto;
+}
+.lec-hdr {
+  position: sticky; top: -14px; z-index: 5; background: #0e1715;
+  padding: 8px 0 10px; display: flex; justify-content: space-between; align-items: center;
+  border-bottom: 1px solid #2d4c44; margin-bottom: 10px;
+}
+.lec-hdr b { font-size: 14.5px; color: #fde047; }
+.lec-close {
+  border: 1px solid #3c665b; background: #162622; color: #f5f2e8;
+  border-radius: 8px; padding: 6px 11px; font-size: 12px; font-weight: 700; cursor: pointer;
+}
+.lec-player {
+  background: #13221e; border: 1.5px solid #3c665b; border-radius: 14px; padding: 11px; margin-bottom: 12px;
+}
+.lec-ptop { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.lec-play {
+  width: 44px; height: 44px; border-radius: 50%; border: 0; flex-shrink: 0;
+  background: #fde047; color: #0e1715; font-size: 18px; font-weight: 900;
+  display: grid; place-items: center; cursor: pointer;
+}
+.lec-now { font-size: 12.5px; font-weight: 800; color: #fde047; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lec-time { font-size: 11px; color: #9eb4ac; margin-top: 2px; font-variant-numeric: tabular-nums; }
+.lec-bar-wrap { height: 20px; display: flex; align-items: center; cursor: pointer; }
+.lec-bar-bg { width: 100%; height: 6px; background: #263f38; border-radius: 999px; overflow: hidden; }
+.lec-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #5eead4, #fde047); }
+.lec-ctrl { display: grid; grid-template-columns: 1fr 1fr repeat(4, 0.85fr); gap: 5px; margin-top: 6px; }
+.lec-cbtn {
+  border: 1px solid #2d4c44; background: #0e1715; color: #f5f2e8;
+  border-radius: 8px; padding: 6px 2px; font-size: 11px; font-weight: 700; cursor: pointer;
+}
+.lec-cbtn.on { background: #5eead4; border-color: #5eead4; color: #0b1916; }
+.lec-secs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-top: 7px; }
+.lec-sbtn {
+  border: 1px solid #2b4a42; background: #162823; color: #9eb4ac;
+  border-radius: 8px; padding: 6px 3px; font-size: 10.5px; font-weight: 700; cursor: pointer;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.lec-sbtn.on { border-color: #fde047; color: #fde047; background: rgba(253,224,71,0.12); }
+.lec-cards { display: flex; flex-direction: column; gap: 12px; }
+.lec-card {
+  background: #162622; border: 1.5px solid #2d4c44; border-radius: 16px;
+  padding: 14px; position: relative; transition: border-color .3s, background .3s;
+}
+.lec-card.active { border-color: #fde047; background: #1d332d; }
+.lec-badge { display: inline-block; font-size: 11px; font-weight: 800; color: #0e1715; background: #5eead4; padding: 2px 8px; border-radius: 999px; }
+.lec-card.active .lec-badge { background: #fde047; }
+.lec-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.lec-jump {
+  border: 1px solid #2d4c44; background: transparent; color: #9eb4ac;
+  border-radius: 999px; padding: 3px 9px; font-size: 10.5px; font-weight: 700; cursor: pointer;
+}
+.lec-card.active .lec-jump { border-color: #fde047; color: #fde047; }
+.lec-jp { font-size: 20px; font-weight: 800; line-height: 1.7; margin: 2px 0 4px; color: #f5f2e8; }
+.lec-hl { position: relative; display: inline-block; padding: 0 3px; border-radius: 5px; transition: background .45s, color .45s; }
+.lec-mark { position: absolute; left: -2px; right: -2px; bottom: -5px; width: calc(100% + 4px); height: 11px; pointer-events: none; overflow: visible; }
+.lec-mark path { fill: none; stroke: #fb7185; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 260; stroke-dashoffset: 260; transition: stroke-dashoffset .75s ease; }
+.lec-card.s1 .lec-hl { background: rgba(253,224,71,0.22); color: #fef9c3; }
+.lec-card.s1 .lec-mark path { stroke-dashoffset: 0; }
+.lec-star { position: absolute; right: 12px; top: 42px; font-size: 24px; color: #fde047; opacity: 0; transform: scale(.3) rotate(-25deg); transition: all .45s ease; pointer-events: none; }
+.lec-card.s1 .lec-star { opacity: 1; transform: scale(1) rotate(8deg); }
+.lec-ko { font-size: 13px; color: #7dd3fc; margin-bottom: 8px; }
+.lec-box {
+  background: rgba(14,23,21,0.58); border: 1px dashed #3d6359; border-radius: 10px;
+  padding: 9px 11px; margin-top: 7px; opacity: .45; transition: all .4s ease;
+}
+.lec-card.s1 .lec-box.tip { opacity: 1; border-color: #fde047; }
+.lec-card.s2 .lec-box.ex { opacity: 1; border-color: #5eead4; }
+.lec-bt { font-size: 11px; font-weight: 800; color: #fde047; margin-bottom: 4px; }
+.lec-box.ex .lec-bt { color: #5eead4; }
+.lec-bx { font-size: 12.5px; line-height: 1.55; color: #f5f2e8; }
+.lec-exi { display: flex; justify-content: space-between; gap: 8px; padding: 4px 0; border-top: 1px solid rgba(255,255,255,0.08); font-size: 12.5px; }
+.lec-exi:first-of-type { border-top: 0; }
+.lec-exi b { color: #fef9c3; }
+.lec-exi span { color: #9eb4ac; font-size: 11.5px; text-align: right; }
+
 </style>
 </head>
 <body>
@@ -535,6 +629,7 @@
   </div>
 </div>
 
+  <button class="lec-open-btn hidden" id="lecOpenBtn" type="button">🎓 원포인트 미니 강의 열기 (3분 00초) ▶</button>
   <div class="study-ctrl-row" id="pronToggleRow">
     <button class="play-all-btn" id="btnChiiPlayAll" type="button">▶ 전체 듣기</button>
     <button class="pron-toggle" id="btnPronToggle" type="button">한글 발음 ON</button>
@@ -807,13 +902,13 @@ const CHII_DAYS = [
     desc: "책에서 본 스핑크스가 눈앞에?! 하치와레의 귀여운 감탄과 회화 표현을 원본 영상 실제 대사 5문장으로 배워요.",
     videoId: "i6d3K6ln-d4",
     linkId: "ytLinkD2",
-    segs: {"d2_01":[3,9],"d2_02":[15,19],"d2_03":[26,30],"d2_04":[36,42],"d2_05":[42,47]},
+    segs: {"d2_01":[6.5,10.5],"d2_02":[15.5,18.5],"d2_03":[26.5,30.5],"d2_04":[35,40],"d2_05":[41,46]},
     lines: [
-      { id: "d2_01", no: 1, ts: "0:03", who: "하치와레", jp: "ええ、これってあれじゃん！", pron: "에에, 코렛테 아레쟌!", ko: "어, 이거 그거잖아!", tip: "‘〜じゃん’은 ‘~잖아!’라는 친근한 구어체 표현이에요. 친구끼리 놀랄 때 아주 자주 써요.", audio: "audio/d2_01.mp3" },
+      { id: "d2_01", no: 1, ts: "0:06", who: "하치와레", jp: "ええ、これってあれじゃん！", pron: "에에, 코렛테 아레쟌!", ko: "어, 이거 그거잖아!", tip: "‘〜じゃん’은 ‘~잖아!’라는 친근한 구어체 표현이에요. 친구끼리 놀랄 때 아주 자주 써요.", audio: "audio/d2_01.mp3" },
       { id: "d2_02", no: 2, ts: "0:15", who: "하치와레", jp: "こんなんさ、<ruby>絶対<rt>ぜったい</rt></ruby>あれじゃん！", pron: "콘난사, 젯타이 아레쟌!", ko: "이런 건 말이야, 무조건 그거잖아!", tip: "‘こんなん(이런 거)’ + ‘さ(말이야)’ + ‘絶対(무조건/틀림없이)’! 0:15에서 하치와레가 벌떡 일어나는 장면이에요.", audio: "audio/d2_02.mp3" },
       { id: "d2_03", no: 3, ts: "0:26", who: "하치와레", jp: "うん、ね、<ruby>絶対<rt>ぜったい</rt></ruby>ね！", pron: "응, 네, 젯타이 네!", ko: "응, 그치, 무조건이지!", tip: "상대방에게 맞장구치며 동의를 구할 때 ‘ね(그치?)’를 붙여요.", audio: "audio/d2_03.mp3" },
-      { id: "d2_04", no: 4, ts: "0:36", who: "하치와레", jp: "<ruby>本物<rt>ほんもの</rt></ruby>だ！いるんだね、こういうとこにも。", pron: "혼모노다! 이룬다네, 코오이우 토코니모.", ko: "진짜다! 있구나, 이런 데에도.", tip: "‘本物(ほんもの)’는 진짜, 실물! ‘いる’는 사람이나 동물·생물이 ‘있다’일 때 써요.", audio: "audio/d2_04.mp3" },
-      { id: "d2_05", no: 5, ts: "0:42", who: "하치와레", jp: "でかっ！<ruby>話<rt>はな</rt></ruby>しかけてみよっかな。", pron: "데캇! 하나시카케테 미욧카나.", ko: "엄청 커! 말 걸어 볼까나.", tip: "‘でかい(크다)’를 짧고 강하게 외치는 감탄이 ‘でかっ!’. ‘〜てみよっかな’는 ‘~해 볼까나’라는 귀여운 혼잣말이에요.", audio: "audio/d2_05.mp3" }
+      { id: "d2_04", no: 4, ts: "0:35", who: "하치와레", jp: "<ruby>本物<rt>ほんもの</rt></ruby>だ！いるんだね、こういうとこにも。", pron: "혼모노다! 이룬다네, 코오이우 토코니모.", ko: "진짜다! 있구나, 이런 데에도.", tip: "‘本物(ほんもの)’는 진짜, 실물! ‘いる’는 사람이나 동물·생물이 ‘있다’일 때 써요.", audio: "audio/d2_04.mp3" },
+      { id: "d2_05", no: 5, ts: "0:41", who: "하치와레", jp: "でかっ！<ruby>話<rt>はな</rt></ruby>しかけてみよっかな。", pron: "데캇! 하나시카케테 미욧카나.", ko: "엄청 커! 말 걸어 볼까나.", tip: "‘でかい(크다)’를 짧고 강하게 외치는 감탄이 ‘でかっ!’. ‘〜てみよっかな’는 ‘~해 볼까나’라는 귀여운 혼잣말이에요.", audio: "audio/d2_05.mp3" }
     ],
     quizzes: [
       { id: "dq2_1", q: "「本物(ほんもの)だ！」는 무슨 뜻일까요?", opts: ["가짜다!", "진짜다!", "맛있다!"], ans: 1, exp: "本物(ほんもの)는 ‘진짜, 실물’이라는 뜻이에요!" },
@@ -932,7 +1027,7 @@ let ytReady = false;
 var ytLoopOn = true;
 var ytActiveSeg = null;
 let ytLoopTimer = null;
-window.YT_SEGS = window.YT_SEGS || {}; var YT_SEGS = {"d1_01":[2,13],"d1_02":[13,25],"d1_03":[25,36],"d1_04":[36,48],"d1_05":[48,59],"d2_01":[3,9],"d2_02":[15,19],"d2_03":[26,30],"d2_04":[36,42],"d2_05":[42,47]};
+window.YT_SEGS = window.YT_SEGS || {}; var YT_SEGS = {"d1_01":[2,13],"d1_02":[13,25],"d1_03":[25,36],"d1_04":[36,48],"d1_05":[48,59],"d2_01":[6.5,10.5],"d2_02":[15.5,18.5],"d2_03":[26.5,30.5],"d2_04":[35,40],"d2_05":[41,46]};
 
 function stopCardAudio() {
   try { if (typeof stopChiiPlayAll === 'function') stopChiiPlayAll(); } catch (e) {}
@@ -1040,5 +1135,157 @@ document.getElementById("ytLoopSeg").addEventListener("click", () => {
     : "🔁 선택 문장 구간 반복 OFF";
 });
 </script>
+<div class="lec-modal" id="lecModal" role="dialog" aria-modal="true" aria-label="DAY 2 원포인트 미니 강의">
+  <div class="lec-sheet" id="lecSheet">
+    <div class="lec-hdr">
+      <b>🎓 DAY 2 원포인트 미니 강의</b>
+      <button class="lec-close" id="lecCloseBtn" type="button">닫기 ✕</button>
+    </div>
+    <div class="lec-player">
+      <div class="lec-ptop">
+        <button class="lec-play" id="lecPlayBtn" type="button">▶</button>
+        <div style="flex:1;min-width:0">
+          <div class="lec-now" id="lecNow">재생을 눌러 시작해 보세요 (3분 00초)</div>
+          <div class="lec-time"><span id="lecCur">0:00</span> / <span id="lecTot">3:00</span></div>
+        </div>
+      </div>
+      <div class="lec-bar-wrap" id="lecBarWrap"><div class="lec-bar-bg"><div class="lec-bar-fill" id="lecBarFill"></div></div></div>
+      <div class="lec-ctrl">
+        <button class="lec-cbtn" id="lecBack5" type="button">↺ 5초</button>
+        <button class="lec-cbtn" id="lecFwd5" type="button">5초 ↻</button>
+        <button class="lec-cbtn" data-lecspd="0.8" type="button">0.8x</button>
+        <button class="lec-cbtn on" data-lecspd="1" type="button">1.0x</button>
+        <button class="lec-cbtn" data-lecspd="1.25" type="button">1.25x</button>
+        <button class="lec-cbtn" data-lecspd="1.5" type="button">1.5x</button>
+      </div>
+      <div class="lec-secs">
+        <button class="lec-sbtn on" data-lecjump="0" type="button">인트로</button>
+        <button class="lec-sbtn" data-lecjump="1" type="button">① あれじゃん</button>
+        <button class="lec-sbtn" data-lecjump="2" type="button">② 絶対ね</button>
+        <button class="lec-sbtn" data-lecjump="3" type="button">③ てみよっかな</button>
+      </div>
+    </div>
+    <div class="lec-cards">
+      <div class="lec-card" id="lecCard1">
+        <div class="lec-star">★</div>
+        <div class="lec-head"><span class="lec-badge">POINT 1 · #2</span><button class="lec-jump" data-lecjump="1" type="button">이 부분 듣기 ▶</button></div>
+        <div class="lec-jp">こんなんさ、<ruby>絶対<rt>ぜったい</rt></ruby><span class="lec-hl">あれじゃん！<svg class="lec-mark" viewBox="0 0 120 12" preserveAspectRatio="none"><path d="M2,8 Q40,2 78,7 T118,5"/></svg></span></div>
+        <div class="lec-ko">이런 건 말이야, 무조건 그거잖아!</div>
+        <div class="lec-box tip"><div class="lec-bt">✏️ 선생님 핵심 팁</div><div class="lec-bx"><b>「〜じゃん」</b>은 친구에게 <b>“~잖아!”</b> 하고 명랑하게 말할 때 쓰는 말이에요. <b>あれ(저거)</b> 뒤에 붙여 <b>あれじゃん！</b> 하고 말하면 “저거잖아!”라는 뜻이 돼요.</div></div>
+        <div class="lec-box ex"><div class="lec-bt">🧩 응용 예문</div><div class="lec-exi"><b>これじゃん！</b><span>이거잖아!</span></div><div class="lec-exi"><b>それじゃん！</b><span>저거잖아!</span></div></div>
+      </div>
+      <div class="lec-card" id="lecCard2">
+        <div class="lec-star">★</div>
+        <div class="lec-head"><span class="lec-badge">POINT 2 · #3</span><button class="lec-jump" data-lecjump="2" type="button">이 부분 듣기 ▶</button></div>
+        <div class="lec-jp">うん、ね、<ruby>絶対<rt>ぜったい</rt></ruby><span class="lec-hl">ね！<svg class="lec-mark" viewBox="0 0 90 12" preserveAspectRatio="none"><path d="M2,8 Q30,2 56,7 T88,5"/></svg></span></div>
+        <div class="lec-ko">응, 그치, 무조건이지!</div>
+        <div class="lec-box tip"><div class="lec-bt">✏️ 선생님 핵심 팁</div><div class="lec-bx"><b><ruby>絶対<rt>ぜったい</rt></ruby></b>는 “무조건, 틀림없이”라는 뜻이에요. 문장 끝에 <b>ね</b>를 붙이면 “그치?” 하고 친구에게 같은 마음인지 물어보는 다정한 말투가 돼요.</div></div>
+        <div class="lec-box ex"><div class="lec-bt">🧩 응용 예문</div><div class="lec-exi"><b><ruby>絶対<rt>ぜったい</rt></ruby>だよ！</b><span>무조건이야!</span></div><div class="lec-exi"><b><ruby>本物<rt>ほんもの</rt></ruby>だ！</b><span>진짜다!</span></div></div>
+      </div>
+      <div class="lec-card" id="lecCard3">
+        <div class="lec-star">★</div>
+        <div class="lec-head"><span class="lec-badge">POINT 3 · #5</span><button class="lec-jump" data-lecjump="3" type="button">이 부분 듣기 ▶</button></div>
+        <div class="lec-jp">でかっ！<ruby>話<rt>はな</rt></ruby>しかけ<span class="lec-hl">てみよっかな<svg class="lec-mark" viewBox="0 0 150 12" preserveAspectRatio="none"><path d="M2,8 Q48,2 96,7 T148,5"/></svg></span>。</div>
+        <div class="lec-ko">엄청 커! 말 걸어 볼까나.</div>
+        <div class="lec-box tip"><div class="lec-bt">✏️ 선생님 핵심 팁</div><div class="lec-bx"><b><ruby>話<rt>はな</rt></ruby>しかける</b>는 “말을 걸다”예요. 뒤에 <b>みる</b>를 붙이면 “~해 보다”라는 뜻이 돼요. <b>たべてみる</b> = 먹어 보다, <b>きいてみる</b> = 물어 보다!</div></div>
+        <div class="lec-box ex"><div class="lec-bt">🧩 응용 예문</div><div class="lec-exi"><b>たべてみる！</b><span>먹어 볼래!</span></div><div class="lec-exi"><b>きいてみる！</b><span>물어 볼래!</span></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+<audio id="lecAudio" src="audio/d2-lecture.mp3" preload="metadata"></audio>
+<script>
+(function(){
+  const SECS = [
+    { idx: 0, start: 0.0, label: "인트로 · 오늘의 핵심 3가지" },
+    { idx: 1, start: 28.04, exAt: 49.51, label: "① あれじゃん！ (~잖아!)" },
+    { idx: 2, start: 66.36, exAt: 101.40, label: "② 絶対ね！ (무조건이지!)" },
+    { idx: 3, start: 126.09, exAt: 159.19, label: "③ 〜てみよっかな (~해 볼까나)" }
+  ];
+  const TOTAL = 180.96;
+  const modal = document.getElementById("lecModal");
+  const openBtn = document.getElementById("lecOpenBtn");
+  const closeBtn = document.getElementById("lecCloseBtn");
+  const lecA = document.getElementById("lecAudio");
+  const playBtn = document.getElementById("lecPlayBtn");
+  const nowEl = document.getElementById("lecNow");
+  const curEl = document.getElementById("lecCur");
+  const totEl = document.getElementById("lecTot");
+  const fillEl = document.getElementById("lecBarFill");
+  const barWrap = document.getElementById("lecBarWrap");
+  const cards = [null, document.getElementById("lecCard1"), document.getElementById("lecCard2"), document.getElementById("lecCard3")];
+  const sbtns = Array.from(document.querySelectorAll(".lec-sbtn"));
+  let lastIdx = -1;
+
+  function fmt(s){ s=Math.max(0,Math.floor(s||0)); return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); }
+  function pauseOthers(){
+    try { if (typeof stopCardAudio === "function") stopCardAudio(); } catch(e){}
+    try { if (typeof player !== "undefined" && player && player.pause) player.pause(); } catch(e){}
+    try { if (typeof playingId !== "undefined") { playingId = null; if (typeof renderCards === "function") renderCards(); } } catch(e){}
+    try { if (typeof ytPlayer !== "undefined" && ytPlayer && ytPlayer.pauseVideo) ytPlayer.pauseVideo(); } catch(e){}
+  }
+  function closeLec(){
+    modal.classList.remove("open");
+    try { lecA.pause(); } catch(e){}
+  }
+  function update(){
+    const t = lecA.currentTime || 0, dur = lecA.duration || TOTAL;
+    curEl.textContent = fmt(t); totEl.textContent = fmt(dur);
+    fillEl.style.width = Math.min(100, (t/dur)*100) + "%";
+    let act = SECS[0];
+    for (const s of SECS) if (t >= s.start) act = s;
+    nowEl.textContent = act.label;
+    sbtns.forEach(b => b.classList.toggle("on", Number(b.dataset.lecjump) === act.idx));
+    for (let i=1; i<=3; i++){
+      const c = cards[i], s = SECS[i];
+      c.classList.toggle("active", act.idx === i);
+      c.classList.toggle("s1", t >= s.start + 0.3);
+      c.classList.toggle("s2", !!(s.exAt && t >= s.exAt));
+    }
+    if (act.idx !== lastIdx) {
+      lastIdx = act.idx;
+      if (act.idx >= 1 && cards[act.idx]) cards[act.idx].scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+  }
+  function isLatestDay(){ return typeof getCurDay === "function" && !!getCurDay() && getCurDay().key === "d2" && !!document.getElementById("tabStudy") && document.getElementById("tabStudy").classList.contains("active"); }
+  function refreshLecBtn(){
+    const ok = isLatestDay();
+    if (openBtn) openBtn.classList.toggle("hidden", !ok);
+    if (!ok) closeLec();
+  }
+  if (openBtn) openBtn.addEventListener("click", () => { pauseOthers(); modal.classList.add("open"); update(); lecA.play().catch(()=>{}); });
+  if (closeBtn) closeBtn.addEventListener("click", closeLec);
+  modal.addEventListener("click", (e) => { if (e.target === modal) closeLec(); });
+  document.querySelectorAll(".tab").forEach(tb => tb.addEventListener("click", () => { closeLec(); refreshLecBtn(); }));
+  playBtn.addEventListener("click", () => { if (lecA.paused) { pauseOthers(); lecA.play().catch(()=>{}); } else lecA.pause(); });
+  lecA.addEventListener("play", () => playBtn.textContent = "❚❚");
+  lecA.addEventListener("pause", () => playBtn.textContent = "▶");
+  lecA.addEventListener("ended", () => playBtn.textContent = "▶");
+  lecA.addEventListener("timeupdate", update);
+  lecA.addEventListener("loadedmetadata", update);
+  barWrap.addEventListener("click", (e) => {
+    const r = barWrap.getBoundingClientRect();
+    lecA.currentTime = Math.min(1, Math.max(0, (e.clientX - r.left)/r.width)) * (lecA.duration || TOTAL);
+    update();
+  });
+  document.getElementById("lecBack5").addEventListener("click", () => { lecA.currentTime = Math.max(0, (lecA.currentTime||0)-5); update(); });
+  document.getElementById("lecFwd5").addEventListener("click", () => { lecA.currentTime = Math.min(lecA.duration||TOTAL, (lecA.currentTime||0)+5); update(); });
+  document.querySelectorAll(".lec-cbtn[data-lecspd]").forEach(btn => btn.addEventListener("click", () => {
+    document.querySelectorAll(".lec-cbtn[data-lecspd]").forEach(b => b.classList.remove("on"));
+    btn.classList.add("on"); lecA.playbackRate = parseFloat(btn.dataset.lecspd);
+  }));
+  document.querySelectorAll("[data-lecjump]").forEach(btn => btn.addEventListener("click", () => {
+    const s = SECS[Number(btn.dataset.lecjump)];
+    if (!s) return;
+    pauseOthers(); lecA.currentTime = s.start + 0.05; lecA.play().catch(()=>{}); lastIdx = -1; update();
+  }));
+  const _sel = document.getElementById("daySelect");
+  if (_sel) _sel.addEventListener("change", refreshLecBtn);
+  ["btnPrevDay","btnNextDay"].forEach(id => { const b = document.getElementById(id); if (b) b.addEventListener("click", refreshLecBtn); });
+  refreshLecBtn();
+  setTimeout(refreshLecBtn, 60);
+})();
+</script>
+
 </body>
 </html>
