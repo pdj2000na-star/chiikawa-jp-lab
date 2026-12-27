@@ -577,6 +577,42 @@
 .lec-exi span { color: #9eb4ac; font-size: 11.5px; text-align: right; }
 
 </style>
+<style id="ux-20261227">
+  /* #1 회차 선택 줄: 좁은 화면 가로 넘침 방지 */
+  .ep-dd-bar { display:flex; align-items:center; gap:6px; margin:0 0 12px; min-width:0; max-width:100%; }
+  .ep-dd-nav { width:36px; flex:0 0 36px; padding:0; }
+  .ep-dd-sel { flex:1 1 0; width:0; min-width:0; max-width:100%; text-overflow:ellipsis; overflow:hidden; white-space:nowrap; }
+  @media (max-width: 360px) {
+    .ep-dd-nav { width:30px; flex-basis:30px; }
+    .ep-dd-sel { padding:0 8px; font-size:12px; }
+  }
+  /* #2 회차 유형 배지 */
+  .ep-kind-chip { display:inline-block; margin-left:6px; background:var(--soft-yellow); color:#8A6512; border:1px solid var(--yellow-line); border-radius:999px; padding:2px 10px; font-size:11.5px; font-weight:700; vertical-align:middle; }
+  /* #4 영상 접기/펼치기 */
+  .yt-head { display:flex; align-items:center; justify-content:space-between; gap:8px; margin:0 0 8px; }
+  .yt-head-title { font-size:12px; font-weight:800; color:#6e5643; }
+  .yt-fold-btn { border:1.5px solid #eadcc2; background:#fffaf0; color:#4e3b2d; border-radius:999px; padding:4px 11px; font-size:11.5px; font-weight:800; cursor:pointer; font-family:inherit; white-space:nowrap; }
+  .yt-embed-card.collapsed .yt-frame-wrap, .yt-embed-card.collapsed .yt-ctrl-row { display:none !important; }
+  .yt-embed-card.collapsed .yt-head { margin-bottom:0; }
+  /* #6·#14 재생 중 / 싱크 문장 강조 + 자동 스크롤 여백 */
+  .card { scroll-margin-top: var(--yt-scroll-off, 300px); }
+  .card.playing { border-color:#3b82b6; background:#F1F9FF; box-shadow:0 0 0 2px rgba(59,130,182,.25); }
+  .card.yt-sync-active { border-color:#f59e0b; background:#FFFBEB; box-shadow:0 0 0 2px rgba(245,158,11,.28); }
+  /* #9 진행률 번호 칩 버튼 */
+  button.up-chip { font-family:inherit; cursor:pointer; -webkit-appearance:none; appearance:none; }
+  button.up-chip:active { transform:scale(.94); }
+  /* #10 문장별 난이도 배지 */
+  .card-top-right { display:inline-flex; align-items:center; gap:6px; }
+  .lv-badge { display:inline-flex; align-items:center; justify-content:center; font-size:10.5px; font-weight:800; line-height:1.3; padding:2px 6px; border-radius:999px; background:#F3EEE6; color:#7C6C5A; border:1px solid #DED2C0; letter-spacing:.2px; }
+  /* YouGlish 더 많은 활용 보기 칩 (학습창 문장 카드 전용) */
+  .yg-row { display:flex; justify-content:flex-end; margin:8px 0 2px; }
+  .yg-chip { display:inline-flex; align-items:center; gap:5px; text-decoration:none; font-size:12px; font-weight:800; color:#24528A; background:#EBF5FF; border:1.5px solid #B8D9F8; padding:5px 11px; border-radius:999px; max-width:100%; }
+  .yg-chip:active { background:#DBEAFE; }
+  /* #8 미니 강의 글자 줄 간격 */
+  .lec-bx, .lec-exi, .lec-jp, .lec-box.tip { line-height:2.0 !important; }
+  /* 미니 강의 오디오 컨트롤러 상단 고정 */
+  .lec-player { position:-webkit-sticky; position:sticky; top:calc(var(--lecHdrH, 44px) - 14px); z-index:4; box-shadow:0 8px 14px rgba(0,0,0,.35); }
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -596,7 +632,7 @@
       <select class="ep-dd-sel" id="daySelect" aria-label="회차 선택"></select>
       <button class="ep-dd-nav" id="btnNextDay" type="button" aria-label="다음 회차">▶</button>
     </div>
-    <span class="ep-chip" id="dayChip">DAY 2 · 공식 애니메이션 제2화</span>
+    <span class="ep-chip" id="dayChip">DAY 2 · 공식 애니메이션 제2화</span><span class="ep-kind-chip" id="epKindChip">미니 애니 · 5문장</span>
     <h2 class="ep-title">チャリメラ / チャルメラ (차리메라 / 차루메라)</h2>
     <p class="ep-desc">제1화는 의성어가 대부분이라, 하치와레가 쉬운 초급 문장을 또렷하게 말하는 제5화로 시작해요. 원본 영상의 실제 일본어 대사 5문장입니다.</p>
   </section>
@@ -611,6 +647,7 @@
     <button class="tab" id="tabQuiz" type="button">작은 퀴즈 (3문제)</button>
   </div>
   <div class="yt-embed-card" id="ytEmbedCard">
+  <div class="yt-head"><span class="yt-head-title">▶ 원본 영상 플레이어</span><button class="yt-fold-btn" id="ytFoldBtn" type="button" aria-expanded="true">접기 ▲</button></div>
   <div class="yt-frame-wrap"><div id="ytPlayer"></div></div>
   <div class="yt-ctrl-row">
     <div class="yt-speeds" aria-label="영상 배속">
@@ -658,6 +695,8 @@ const CHII_D1_LINES = [
     no: 1,
     ts: "0:02",
     who: "하치와레",
+    lv: "N5",
+    yg: "ねえねえ",
     jp: "ねえ、ねえ、ねえ！",
     pron: "네- 네- 네-",
     ko: "있잖아, 있잖아, 있잖아!",
@@ -669,6 +708,8 @@ const CHII_D1_LINES = [
     no: 2,
     ts: "0:05",
     who: "하치와레",
+    lv: "N5",
+    yg: "食べる",
     jp: "チャリメラ、<ruby>食<rt>た</rt></ruby>べる？",
     pron: "챠리메라, 타베루?",
     ko: "차리메라 먹을래?",
@@ -680,6 +721,8 @@ const CHII_D1_LINES = [
     no: 3,
     ts: "0:15",
     who: "하치와레",
+    lv: "N5",
+    yg: "食べよう",
     jp: "<ruby>食<rt>た</rt></ruby>べよ、ねっ？ <ruby>作<rt>つく</rt></ruby>るね！",
     pron: "타베요, 네? 츠쿠루네!",
     ko: "먹자, 응? 내가 만들어 줄게!",
@@ -691,6 +734,8 @@ const CHII_D1_LINES = [
     no: 4,
     ts: "0:23",
     who: "하치와레",
+    lv: "N4",
+    yg: "なくても",
     jp: "<ruby>具<rt>ぐ</rt></ruby>、なくてもさ、おいしいよね。",
     pron: "구, 나쿠테모사, 오이시이요네.",
     ko: "건더기가 없어도 말이야, 맛있지.",
@@ -702,6 +747,8 @@ const CHII_D1_LINES = [
     no: 5,
     ts: "0:57",
     who: "하치와레",
+    lv: "N5",
+    yg: "最高",
     jp: "チャルメラ、<ruby>最高<rt>さいこう</rt></ruby>！",
     pron: "챠루메라, 사이코-!",
     ko: "차루메라, 최고!",
@@ -729,7 +776,7 @@ const CHII_D1_QUIZZES = [
   {
     id: "q3",
     q: "3. 기분이 엄청 좋을 때 외치는 \"최고!\"는?",
-    opts: ["ねえねえ (네에네에)", "食べる？ (타베루?)", "最高！ (사이코-!)"],
+    opts: ["ねえねえ (네- 네-)", "食べる？ (타베루?)", "最高！ (사이코-!)"],
     ans: 2,
     ok: "별 스티커 획득! 오늘 퀴즈 모두 클리어!"
   }
@@ -745,11 +792,39 @@ LINES.forEach(l => {
 
 function playAudio(src, rate) {
   if (typeof syncYtToKey === 'function') { const mm = (src||'').match(/(d\d+_\d+)/); if (mm) syncYtToKey(mm[1]); }
+  try { if (typeof stopChiiPlayAll === "function" && chiiPlayAllOn) stopChiiPlayAll(); } catch(e){}
   player.pause();
   player.src = src;
   player.playbackRate = rate;
   player.currentTime = 0;
   player.play().catch(() => {});
+}
+
+function chiiKindOf(d){
+  if (d && d.kind) return d.kind;
+  const t = ((d && d.label) || "") + " " + ((d && d.chip) || "") + " " + ((d && d.title) || "");
+  if (/복습|주간/.test(t)) return "주간 복습";
+  if (/인터뷰|토크|TALK/i.test(t)) return "공식 인터뷰";
+  if (/애니|アニメ/i.test(t)) return "미니 애니";
+  if (/노래|가사|SONG/i.test(t)) return "원곡 가사";
+  if (/드라마/.test(t)) return "숏드라마";
+  return "회차";
+}
+function chiiLvOf(l){
+  if (l && l.lv) return l.lv;
+  const pl = String((l && l.jp) || "").replace(/<[^>]*>/g, "");
+  const k = (pl.match(/[\u4e00-\u9fff]/g) || []).length;
+  if (k <= 1) return "N5";
+  if (k <= 3) return "N4";
+  if (k <= 6) return "N3";
+  return "N2";
+}
+function chiiYgOf(l){
+  if (l && l.yg) return l.yg;
+  let t = String((l && (l.tag || l.expr || "")) || "");
+  t = t.replace(/〜/g, " ").replace(/[()（）]/g, " ").replace(/[가-힣]+/g, " ");
+  t = t.split("/")[0].trim().split(/\s+/)[0] || "";
+  return t;
 }
 
 function updateProgress() {
@@ -763,7 +838,7 @@ function updateProgress() {
   const t2 = document.getElementById("progNumBottom");
   if (t1) t1.textContent = txt;
   if (t2) t2.textContent = txt;
-  const chipsHtml = LINES.map((l, i) => '<span class="up-chip' + (activeDone[l.id] ? ' on' : '') + '">' + (i + 1) + '</span>').join('');
+  const chipsHtml = LINES.map((l, i) => '<button type="button" class="up-chip' + (activeDone[l.id] ? ' on' : '') + '" data-line-idx="' + i + '">' + (i + 1) + '</button>').join('');
   const c1 = document.getElementById("progChipsTop");
   const c2 = document.getElementById("progChipsBottom");
   if (c1) c1.innerHTML = chipsHtml;
@@ -773,18 +848,23 @@ function updateProgress() {
 function renderStudy() {
   const box = document.getElementById("panelStudy");
   box.innerHTML = "";
-  LINES.forEach(l => {
+  LINES.forEach((l, idx) => {
     const card = document.createElement("article");
-    card.className = "card" + (activeDone[l.id] ? " done" : "");
+    const nowOn = (window.__chiiPlayingIdx === idx) || (window.__ytSyncLineId === l.id);
+    card.className = "card" + (activeDone[l.id] ? " done" : "") + (nowOn ? " playing" : "") + (window.__ytSyncLineId === l.id ? " yt-sync-active" : "");
+    card.dataset.lineIdx = String(idx);
+    const lv = chiiLvOf(l);
+    const yg = chiiYgOf(l);
     card.innerHTML =
       '<div class="card-top">' +
         '<span class="num-tag">' + l.no + '번 · ' + l.who + '</span>' +
-        '<span class="ts-tag">영상 ' + l.ts + '</span>' +
+        '<span class="card-top-right"><span class="lv-badge">' + lv + '</span><span class="ts-tag">영상 ' + l.ts + '</span></span>' +
       '</div>' +
       '<div class="jp-text">' + l.jp + '</div>' +
       (showPron ? '<div class="ko-pron">' + l.pron + '</div>' : '') +
       '<div class="ko-mean">' + l.ko + '</div>' +
       '<div class="tip">' + l.tip + '</div>' +
+      (yg ? '<div class="yg-row"><a class="yg-chip" href="https://youglish.com/pronounce/' + encodeURIComponent(yg) + '/japanese" target="_blank" rel="noopener">🔊 더 많은 활용 보기 · ' + yg + '</a></div>' : '') +
       '<div class="controls">' +
         '<button class="btn btn-play" type="button">🔊 듣기</button>' +
         '<button class="btn btn-slow" type="button">🐢 천천히</button>' +
@@ -884,6 +964,7 @@ renderQuiz();
 const CHII_DAYS = [
   {
     key: "d1",
+    kind: "미니 애니",
     label: "DAY 1 · 제5화 チャリメラ／チャルメラ",
     chip: "DAY 1 · 공식 애니메이션 제5화",
     title: "チャリメラ / チャルメラ (차리메라 / 차루메라)",
@@ -896,6 +977,7 @@ const CHII_DAYS = [
   },
   {
     key: "d2",
+    kind: "미니 애니",
     label: "DAY 2 · 제2화 スフィンクス／ほんものだ",
     chip: "DAY 2 · 공식 애니메이션 제2화",
     title: "スフィンクス / ほんものだ (스핑크스 / 진짜다!)",
@@ -904,14 +986,14 @@ const CHII_DAYS = [
     linkId: "ytLinkD2",
     segs: {"d2_01":[6.5,10.5],"d2_02":[15.5,18.5],"d2_03":[26.5,30.5],"d2_04":[35,40],"d2_05":[41,46]},
     lines: [
-      { id: "d2_01", no: 1, ts: "0:06", who: "하치와레", jp: "ええ、これってあれじゃん！", pron: "에에, 코렛테 아레쟌!", ko: "어, 이거 그거잖아!", tip: "‘〜じゃん’은 ‘~잖아!’라는 친근한 구어체 표현이에요. 친구끼리 놀랄 때 아주 자주 써요.", audio: "audio/d2_01.mp3" },
-      { id: "d2_02", no: 2, ts: "0:15", who: "하치와레", jp: "こんなんさ、<ruby>絶対<rt>ぜったい</rt></ruby>あれじゃん！", pron: "콘난사, 젯타이 아레쟌!", ko: "이런 건 말이야, 무조건 그거잖아!", tip: "‘こんなん(이런 거)’ + ‘さ(말이야)’ + ‘絶対(무조건/틀림없이)’! 0:15에서 하치와레가 벌떡 일어나는 장면이에요.", audio: "audio/d2_02.mp3" },
-      { id: "d2_03", no: 3, ts: "0:26", who: "하치와레", jp: "うん、ね、<ruby>絶対<rt>ぜったい</rt></ruby>ね！", pron: "응, 네, 젯타이 네!", ko: "응, 그치, 무조건이지!", tip: "상대방에게 맞장구치며 동의를 구할 때 ‘ね(그치?)’를 붙여요.", audio: "audio/d2_03.mp3" },
-      { id: "d2_04", no: 4, ts: "0:35", who: "하치와레", jp: "<ruby>本物<rt>ほんもの</rt></ruby>だ！いるんだね、こういうとこにも。", pron: "혼모노다! 이룬다네, 코오이우 토코니모.", ko: "진짜다! 있구나, 이런 데에도.", tip: "‘本物(ほんもの)’는 진짜, 실물! ‘いる’는 사람이나 동물·생물이 ‘있다’일 때 써요.", audio: "audio/d2_04.mp3" },
-      { id: "d2_05", no: 5, ts: "0:41", who: "하치와레", jp: "でかっ！<ruby>話<rt>はな</rt></ruby>しかけてみよっかな。", pron: "데캇! 하나시카케테 미욧카나.", ko: "엄청 커! 말 걸어 볼까나.", tip: "‘でかい(크다)’를 짧고 강하게 외치는 감탄이 ‘でかっ!’. ‘〜てみよっかな’는 ‘~해 볼까나’라는 귀여운 혼잣말이에요.", audio: "audio/d2_05.mp3" }
+      { id: "d2_01", no: 1, ts: "0:06", who: "하치와레", lv: "N5", yg: "じゃん", jp: "ええ、これってあれじゃん！", pron: "에에, 코렛테 아레쟌!", ko: "어, 이거 그거잖아!", tip: "‘〜じゃん’은 ‘~잖아!’라는 친근한 구어체 표현이에요. 친구끼리 놀랄 때 아주 자주 써요.", audio: "audio/d2_01.mp3" },
+      { id: "d2_02", no: 2, ts: "0:15", who: "하치와레", lv: "N4", yg: "こんなん", jp: "こんなんさ、<ruby>絶対<rt>ぜったい</rt></ruby>あれじゃん！", pron: "콘난사, 젯타이 아레쟌!", ko: "이런 건 말이야, 무조건 그거잖아!", tip: "‘こんなん(이런 거)’ + ‘さ(말이야)’ + ‘絶対(무조건/틀림없이)’! 0:15에서 하치와레가 벌떡 일어나는 장면이에요.", audio: "audio/d2_02.mp3" },
+      { id: "d2_03", no: 3, ts: "0:26", who: "하치와레", lv: "N5", yg: "絶対", jp: "うん、ね、<ruby>絶対<rt>ぜったい</rt></ruby>ね！", pron: "응, 네, 젯타이 네!", ko: "응, 그치, 무조건이지!", tip: "상대방에게 맞장구치며 동의를 구할 때 ‘ね(그치?)’를 붙여요.", audio: "audio/d2_03.mp3" },
+      { id: "d2_04", no: 4, ts: "0:35", who: "하치와레", lv: "N4", yg: "本物", jp: "<ruby>本物<rt>ほんもの</rt></ruby>だ！いるんだね、こういうとこにも。", pron: "혼모노다! 이룬다네, 코-이우 토코니모.", ko: "진짜다! 있구나, 이런 데에도.", tip: "‘本物(ほんもの)’는 진짜, 실물! ‘いる’는 사람이나 동물·생물이 ‘있다’일 때 써요.", audio: "audio/d2_04.mp3" },
+      { id: "d2_05", no: 5, ts: "0:41", who: "하치와레", lv: "N4", yg: "話しかける", jp: "でかっ！<ruby>話<rt>はな</rt></ruby>しかけてみよっかな。", pron: "데캇! 하나시카케테 미욧카나.", ko: "엄청 커! 말 걸어 볼까나.", tip: "‘でかい(크다)’를 짧고 강하게 외치는 감탄이 ‘でかっ!’. ‘〜てみよっかな’는 ‘~해 볼까나’라는 귀여운 혼잣말이에요.", audio: "audio/d2_05.mp3" }
     ],
     quizzes: [
-      { id: "dq2_1", q: "「本物(ほんもの)だ！」는 무슨 뜻일까요?", opts: ["가짜다!", "진짜다!", "맛있다!"], ans: 1, exp: "本物(ほんもの)는 ‘진짜, 실물’이라는 뜻이에요!" },
+      { id: "dq2_1", q: "「本物(ほんもの)だ！」는 무슨 뜻일까요?", opts: ["가짜다!", "진짜다!", "커다랗다!"], ans: 1, exp: "本物(ほんもの)는 ‘진짜, 실물’이라는 뜻이에요!" },
       { id: "dq2_2", q: "「でかっ！」은 어떤 감탄일까요?", opts: ["엄청 작아!", "엄청 빨라!", "엄청 커!"], ans: 2, exp: "でかい(크다)를 힘줘서 말하면 ‘でかっ!(엄청 커!)’이 돼요." },
       { id: "dq2_3", q: "친구에게 ‘~잖아!’라고 말할 때 붙이는 말은?", opts: ["〜じゃん", "〜です", "〜ません"], ans: 0, exp: "‘あれじゃん!(그거잖아!)’처럼 친근한 반말에 붙여요." }
     ]
@@ -940,7 +1022,13 @@ function renderDaySelect(){
 function applyChiikawaDay(idx){
   currentDayIdx = Math.max(0, Math.min(CHII_DAYS.length - 1, idx));
   const d = getCurDay();
+  try { if (typeof stopChiiPlayAll === "function") stopChiiPlayAll(); } catch(e){}
+  window.__chiiPlayingIdx = -1;
+  window.__ytSyncLineId = null;
+  window.__ytSyncIdx = -1;
   document.getElementById("dayChip").textContent = d.chip;
+  const kc = document.getElementById("epKindChip");
+  if (kc) kc.textContent = chiiKindOf(d) + " · " + d.lines.length + "문장";
   document.querySelector(".ep-title").textContent = d.title;
   document.querySelector(".ep-desc").textContent = d.desc;
   const l1 = document.getElementById("ytLinkD1");
@@ -982,40 +1070,60 @@ btnNextDay.addEventListener("click", () => applyChiikawaDay(currentDayIdx + 1));
 let chiiPlayAllOn = false;
 let chiiPlayAllIdx = 0;
 const btnChiiPlayAll = document.getElementById("btnChiiPlayAll");
+const chiiSeqAudio = new Audio();
+window.__chiiPlayingIdx = -1;
+function chiiPaintPlayingCard(){
+  const cards = document.querySelectorAll("#panelStudy .card");
+  cards.forEach((c, i) => c.classList.toggle("playing", i === window.__chiiPlayingIdx));
+}
 function stopChiiPlayAll(){
   chiiPlayAllOn = false;
+  try { chiiSeqAudio.pause(); } catch(e){}
+  window.__chiiPlayingIdx = -1;
   if (btnChiiPlayAll){
     btnChiiPlayAll.classList.remove("playing");
     btnChiiPlayAll.textContent = "▶ 전체 듣기";
   }
+  chiiPaintPlayingCard();
 }
 function playChiiSeq(idx){
   if (!chiiPlayAllOn) return;
   if (idx >= LINES.length){ stopChiiPlayAll(); return; }
   chiiPlayAllIdx = idx;
+  window.__chiiPlayingIdx = idx;
   if (typeof ytPlayer !== "undefined" && ytPlayer && typeof ytPlayer.pauseVideo === "function"){
     try { ytPlayer.pauseVideo(); } catch(e){}
   }
   const line = LINES[idx];
-  const a = (typeof audio !== "undefined" ? audio : new Audio());
-  a.src = line.audio;
-  a.onended = () => { if (chiiPlayAllOn) playChiiSeq(idx + 1); };
-  a.onerror = () => { if (chiiPlayAllOn) playChiiSeq(idx + 1); };
-  a.play().catch(() => stopChiiPlayAll());
+  chiiSeqAudio.src = line.audio;
+  chiiSeqAudio.onended = () => { if (chiiPlayAllOn) playChiiSeq(idx + 1); };
+  chiiSeqAudio.onerror = () => { if (chiiPlayAllOn) playChiiSeq(idx + 1); };
+  chiiSeqAudio.play().catch(() => stopChiiPlayAll());
+  chiiPaintPlayingCard();
 }
 if (btnChiiPlayAll){
   btnChiiPlayAll.addEventListener("click", () => {
     if (chiiPlayAllOn){
       stopChiiPlayAll();
-      if (typeof audio !== "undefined") try { audio.pause(); } catch(e){}
       return;
     }
+    try { player.pause(); } catch(e){}
     chiiPlayAllOn = true;
     btnChiiPlayAll.classList.add("playing");
-    btnChiiPlayAll.textContent = "⏸ 재생 멈추기";
+    btnChiiPlayAll.textContent = "■ 정지";
     playChiiSeq(0);
   });
 }
+
+/* #9 진행률 번호 칩 클릭 → 해당 문장 카드로 부드럽게 스크롤 */
+document.addEventListener("click", (e) => {
+  const t = e.target;
+  const chip = (t && t.closest) ? t.closest(".up-chip[data-line-idx]") : null;
+  if (!chip) return;
+  const idx = Number(chip.dataset.lineIdx);
+  const cards = document.querySelectorAll("#panelStudy .card");
+  if (cards[idx]) cards[idx].scrollIntoView({ behavior: "smooth", block: "center" });
+});
 
 applyChiikawaDay(CHII_DAYS.length - 1);
 updateProgress();
@@ -1035,14 +1143,64 @@ function stopCardAudio() {
   try { if (typeof player !== 'undefined' && player) player.pause(); } catch (e) {}
 }
 
+function updateYtScrollOffset(){
+  const card = document.getElementById("ytEmbedCard");
+  if (!card) return;
+  const h = card.offsetHeight + 12;
+  document.documentElement.style.setProperty("--yt-scroll-off", Math.max(12, Math.round(h)) + "px");
+}
+(function(){
+  const card = document.getElementById("ytEmbedCard");
+  const btn = document.getElementById("ytFoldBtn");
+  if (!card || !btn) return;
+  btn.addEventListener("click", () => {
+    const collapsed = card.classList.toggle("collapsed");
+    btn.textContent = collapsed ? "펼치기 ▼" : "접기 ▲";
+    btn.setAttribute("aria-expanded", String(!collapsed));
+    if (collapsed) { try { if (ytReady && ytPlayer && ytPlayer.pauseVideo) ytPlayer.pauseVideo(); } catch(e){} }
+    updateYtScrollOffset();
+  });
+})();
+window.addEventListener("resize", updateYtScrollOffset);
+window.addEventListener("load", updateYtScrollOffset);
+updateYtScrollOffset();
+
+function ytAutoSyncFromTime(t){
+  if (typeof LINES === "undefined") return;
+  const panel = document.getElementById("panelStudy");
+  if (!panel) return;
+  let idx = -1;
+  for (let i = 0; i < LINES.length; i++){
+    const seg = (window.YT_SEGS || {})[LINES[i].id];
+    if (seg && t >= seg[0] && t < seg[1]) { idx = i; break; }
+  }
+  const cards = panel.querySelectorAll(".card");
+  cards.forEach((c, i) => c.classList.toggle("yt-sync-active", i === idx));
+  window.__ytSyncLineId = idx >= 0 ? LINES[idx].id : null;
+  if (idx < 0) { window.__ytSyncIdx = -1; return; }
+  if (Date.now() < (window.__ytScrollYieldUntil || 0)) return;
+  if (panel.classList.contains("hidden")) return;
+  if (window.__ytSyncIdx !== idx && cards[idx]) {
+    window.__ytSyncIdx = idx;
+    cards[idx].scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+}
+function markYtUserScrollYield(){ window.__ytScrollYieldUntil = Date.now() + 3500; }
+window.addEventListener("touchstart", markYtUserScrollYield, { passive: true });
+window.addEventListener("wheel", markYtUserScrollYield, { passive: true });
+
 function startYtLoopWatch() {
   stopYtLoopWatch();
   ytLoopTimer = setInterval(() => {
-    if (!ytLoopOn || !ytActiveSeg || !ytReady || !ytPlayer || !ytPlayer.getPlayerState) return;
+    if (!ytReady || !ytPlayer || !ytPlayer.getPlayerState) return;
     if (ytPlayer.getPlayerState() !== 1) return;
     const t = ytPlayer.getCurrentTime();
-    if (Date.now() < (window.__ytManualUntil || 0)) return;
-    if (t >= ytActiveSeg[1]) ytPlayer.seekTo(ytActiveSeg[0], true);
+    if (ytLoopOn && ytActiveSeg) {
+      if (Date.now() < (window.__ytManualUntil || 0)) return;
+      if (t >= ytActiveSeg[1]) ytPlayer.seekTo(ytActiveSeg[0], true);
+      return;
+    }
+    ytAutoSyncFromTime(t);
   }, 150);
 }
 
@@ -1059,6 +1217,7 @@ function onYouTubeIframeAPIReady() {
       onStateChange: (ev) => {
         if (ev.data === 1) {
           stopCardAudio();
+          window.__ytSyncIdx = -1;
           startYtLoopWatch();
         } else if (ev.data === 2 || ev.data === 0) {
           stopYtLoopWatch();
@@ -1206,6 +1365,8 @@ document.getElementById("ytLoopSeg").addEventListener("click", () => {
   const modal = document.getElementById("lecModal");
   const openBtn = document.getElementById("lecOpenBtn");
   const closeBtn = document.getElementById("lecCloseBtn");
+  const lecSheetEl = document.getElementById("lecSheet");
+  const lecHdrEl = modal ? modal.querySelector(".lec-hdr") : null;
   const lecA = document.getElementById("lecAudio");
   const playBtn = document.getElementById("lecPlayBtn");
   const nowEl = document.getElementById("lecNow");
@@ -1224,10 +1385,23 @@ document.getElementById("ytLoopSeg").addEventListener("click", () => {
     try { if (typeof playingId !== "undefined") { playingId = null; if (typeof renderCards === "function") renderCards(); } } catch(e){}
     try { if (typeof ytPlayer !== "undefined" && ytPlayer && ytPlayer.pauseVideo) ytPlayer.pauseVideo(); } catch(e){}
   }
+  let lecAutoCloseTimer = null;
+  function cancelLecAutoClose(){ if (lecAutoCloseTimer) { clearTimeout(lecAutoCloseTimer); lecAutoCloseTimer = null; } }
+  function scheduleLecAutoClose(){ cancelLecAutoClose(); lecAutoCloseTimer = setTimeout(() => { if (modal.classList.contains("open") && lecA.ended) closeLec(); }, 3000); }
+  function syncLecHdrH(){ if (lecSheetEl && lecHdrEl) lecSheetEl.style.setProperty("--lecHdrH", Math.round(lecHdrEl.offsetHeight) + "px"); }
   function closeLec(){
+    cancelLecAutoClose();
     modal.classList.remove("open");
     try { lecA.pause(); } catch(e){}
   }
+  window.addEventListener("resize", syncLecHdrH);
+  if (lecSheetEl) {
+    lecSheetEl.addEventListener("touchstart", cancelLecAutoClose, { passive: true });
+    lecSheetEl.addEventListener("pointerdown", cancelLecAutoClose, { passive: true });
+    lecSheetEl.addEventListener("wheel", cancelLecAutoClose, { passive: true });
+    lecSheetEl.addEventListener("scroll", cancelLecAutoClose, { passive: true });
+  }
+  modal.addEventListener("touchstart", cancelLecAutoClose, { passive: true });
   function update(){
     const t = lecA.currentTime || 0, dur = lecA.duration || TOTAL;
     curEl.textContent = fmt(t); totEl.textContent = fmt(dur);
@@ -1253,14 +1427,14 @@ document.getElementById("ytLoopSeg").addEventListener("click", () => {
     if (openBtn) openBtn.classList.toggle("hidden", !ok);
     if (!ok) closeLec();
   }
-  if (openBtn) openBtn.addEventListener("click", () => { pauseOthers(); modal.classList.add("open"); update(); lecA.play().catch(()=>{}); });
+  if (openBtn) openBtn.addEventListener("click", () => { cancelLecAutoClose(); syncLecHdrH(); pauseOthers(); modal.classList.add("open"); update(); lecA.play().catch(()=>{}); });
   if (closeBtn) closeBtn.addEventListener("click", closeLec);
   modal.addEventListener("click", (e) => { if (e.target === modal) closeLec(); });
   document.querySelectorAll(".tab").forEach(tb => tb.addEventListener("click", () => { closeLec(); refreshLecBtn(); }));
-  playBtn.addEventListener("click", () => { if (lecA.paused) { pauseOthers(); lecA.play().catch(()=>{}); } else lecA.pause(); });
-  lecA.addEventListener("play", () => playBtn.textContent = "❚❚");
+  playBtn.addEventListener("click", () => { cancelLecAutoClose(); if (lecA.paused) { pauseOthers(); lecA.play().catch(()=>{}); } else lecA.pause(); });
+  lecA.addEventListener("play", () => { cancelLecAutoClose(); playBtn.textContent = "❚❚"; });
   lecA.addEventListener("pause", () => playBtn.textContent = "▶");
-  lecA.addEventListener("ended", () => playBtn.textContent = "▶");
+  lecA.addEventListener("ended", () => { playBtn.textContent = "▶"; scheduleLecAutoClose(); });
   lecA.addEventListener("timeupdate", update);
   lecA.addEventListener("loadedmetadata", update);
   barWrap.addEventListener("click", (e) => {
