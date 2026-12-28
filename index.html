@@ -1293,6 +1293,7 @@ function applyChiikawaDay(idx){
   if (_actTab && _actTab.dataset.tab !== "study") { const _st = document.querySelector('.tab[data-tab="study"]'); if (_st) _st.click(); }
   currentDayIdx = Math.max(0, Math.min(CHII_DAYS.length - 1, idx));
   const d = getCurDay();
+  { const _ts = document.getElementById("tabStudy"); if (_ts) _ts.textContent = d.lines.length + "문장 학습"; }
   try { if (typeof stopChiiPlayAll === "function") stopChiiPlayAll(); } catch(e){}
   window.__chiiPlayingIdx = -1;
   window.__ytSyncLineId = null;
