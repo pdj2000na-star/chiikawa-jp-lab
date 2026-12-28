@@ -547,12 +547,24 @@
 .lec-card.active { border-color: #fde047; background: #1d332d; }
 .lec-badge { display: inline-block; font-size: 11px; font-weight: 800; color: #0e1715; background: #5eead4; padding: 2px 8px; border-radius: 999px; }
 .lec-card.active .lec-badge { background: #fde047; }
-.lec-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.lec-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px 8px; margin-bottom: 8px; }
+.lec-btns { display: inline-flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 6px; margin-left: auto; }
 .lec-jump {
   border: 1px solid #2d4c44; background: transparent; color: #9eb4ac;
-  border-radius: 999px; padding: 3px 9px; font-size: 10.5px; font-weight: 700; cursor: pointer;
+  border-radius: 999px; padding: 3px 9px; font-size: 10.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
 }
 .lec-card.active .lec-jump { border-color: #fde047; color: #fde047; }
+.lec-expr {
+  border: 1px solid #3c665b; background: rgba(94,234,212,0.10); color: #5eead4;
+  border-radius: 999px; padding: 3px 9px; font-size: 10.5px; font-weight: 800; cursor: pointer; white-space: nowrap;
+}
+.lec-expr.playing { background: #5eead4; border-color: #5eead4; color: #0b1916; }
+.lec-expr:active { transform: scale(.96); }
+@media (max-width: 380px) {
+  .lec-head { gap: 5px 6px; }
+  .lec-btns { gap: 5px; }
+  .lec-expr, .lec-jump { padding: 3px 7px; font-size: 10px; }
+}
 .lec-jp { font-size: 20px; font-weight: 800; line-height: 1.7; margin: 2px 0 4px; color: #f5f2e8; }
 .lec-hl { position: relative; display: inline-block; padding: 0 3px; border-radius: 5px; transition: background .45s, color .45s; }
 .lec-mark { position: absolute; left: -2px; right: -2px; bottom: -5px; width: calc(100% + 4px); height: 11px; pointer-events: none; overflow: visible; }
@@ -1325,8 +1337,8 @@ document.getElementById("ytLoopSeg").addEventListener("click", () => {
       <div class="lec-ptop">
         <button class="lec-play" id="lecPlayBtn" type="button">▶</button>
         <div style="flex:1;min-width:0">
-          <div class="lec-now" id="lecNow">재생을 눌러 시작해 보세요 (3:05)</div>
-          <div class="lec-time"><span id="lecCur">0:00</span> / <span id="lecTot">3:05</span></div>
+          <div class="lec-now" id="lecNow">재생을 눌러 시작해 보세요 (3:24)</div>
+          <div class="lec-time"><span id="lecCur">0:00</span> / <span id="lecTot">3:24</span></div>
         </div>
       </div>
       <div class="lec-bar-wrap" id="lecBarWrap"><div class="lec-bar-bg"><div class="lec-bar-fill" id="lecBarFill"></div></div></div>
@@ -1348,7 +1360,7 @@ document.getElementById("ytLoopSeg").addEventListener("click", () => {
     <div class="lec-cards">
       <div class="lec-card" id="lecCard1">
         <div class="lec-star">★</div>
-        <div class="lec-head"><span class="lec-badge">POINT 1 · #3</span><button class="lec-jump" data-lecjump="1" type="button">이 부분 듣기 ▶</button></div>
+        <div class="lec-head"><span class="lec-badge">POINT 1 · #3</span><span class="lec-btns"><button class="lec-expr" data-lecexpr="1" type="button">표현 듣기 🔊</button><button class="lec-jump" data-lecjump="1" type="button">강의 듣기 ▶</button></span></div>
         <div class="lec-jp">かみごたえの<span class="lec-hl">あるやつ<svg class="lec-mark" viewBox="0 0 120 12" preserveAspectRatio="none"><path d="M2,8 Q40,2 78,7 T118,5"/></svg></span></div>
         <div class="lec-ko">씹는 맛이 있는 그거</div>
         <div class="lec-box tip"><div class="lec-bt">✏️ 선생님 핵심 팁</div><div class="lec-bx"><b>かみごたえ</b>는 “씹는 맛, 씹는 느낌”. <b><ruby>噛<rt>か</rt></ruby>む</b>(씹다)에서 나온 말이에요. <b>〜のあるやつ</b> = “~이 있는 것”. 반대는 <b>ふにゃっとしたやつ</b>(말랑한 거)!</div></div>
@@ -1356,7 +1368,7 @@ document.getElementById("ytLoopSeg").addEventListener("click", () => {
       </div>
       <div class="lec-card" id="lecCard2">
         <div class="lec-star">★</div>
-        <div class="lec-head"><span class="lec-badge">POINT 2 · #5</span><button class="lec-jump" data-lecjump="2" type="button">이 부분 듣기 ▶</button></div>
+        <div class="lec-head"><span class="lec-badge">POINT 2 · #5</span><span class="lec-btns"><button class="lec-expr" data-lecexpr="2" type="button">표현 듣기 🔊</button><button class="lec-jump" data-lecjump="2" type="button">강의 듣기 ▶</button></span></div>
         <div class="lec-jp"><ruby>意外<rt>いがい</rt></ruby>とちょうどいい<span class="lec-hl"><ruby>温度<rt>おんど</rt></ruby><svg class="lec-mark" viewBox="0 0 100 12" preserveAspectRatio="none"><path d="M2,8 Q32,2 62,7 T98,5"/></svg></span></div>
         <div class="lec-ko">의외로 딱 좋은 온도</div>
         <div class="lec-box tip"><div class="lec-bt">✏️ 선생님 핵심 팁</div><div class="lec-bx"><b><ruby>意外<rt>いがい</rt></ruby>と</b> = “의외로, 생각보다”. <b>ちょうどいい</b> = “딱 좋다, 알맞다”. 온도 말고 크기·시간·거리에도 다 써요. <b>ちょうどいい<ruby>大<rt>おお</rt></ruby>きさ</b> = 딱 좋은 크기!</div></div>
@@ -1364,7 +1376,7 @@ document.getElementById("ytLoopSeg").addEventListener("click", () => {
       </div>
       <div class="lec-card" id="lecCard3">
         <div class="lec-star">★</div>
-        <div class="lec-head"><span class="lec-badge">POINT 3 · #2</span><button class="lec-jump" data-lecjump="3" type="button">이 부분 듣기 ▶</button></div>
+        <div class="lec-head"><span class="lec-badge">POINT 3 · #2</span><span class="lec-btns"><button class="lec-expr" data-lecexpr="3" type="button">표현 듣기 🔊</button><button class="lec-jump" data-lecjump="3" type="button">강의 듣기 ▶</button></span></div>
         <div class="lec-jp">ペラ<span class="lec-hl">ふにゃっとした<svg class="lec-mark" viewBox="0 0 130 12" preserveAspectRatio="none"><path d="M2,8 Q44,2 86,7 T128,5"/></svg></span>やつ</div>
         <div class="lec-ko">얇고 말랑한 거</div>
         <div class="lec-box tip"><div class="lec-bt">✏️ 선생님 핵심 팁</div><div class="lec-bx"><b>ペラペラ</b>(얇고 납작) + <b>ふにゃっ</b>(힘없이 흐물흐물) = 얇고 말랑한 모양! <b>ふわっとしたケーキ</b>(폭신한 케이크), <b>ぺたっとしたシール</b>(납작 붙는 스티커)처럼 흉내 내는 말 뒤에 <b>した</b>를 붙여요.</div></div>
@@ -1374,21 +1386,23 @@ document.getElementById("ytLoopSeg").addEventListener("click", () => {
   </div>
 </div>
 <audio id="lecAudio" src="audio/d3-lecture.mp3" preload="metadata"></audio>
+<audio id="lecExprAudio" preload="none"></audio>
 <script>
 (function(){
   const SECS = [
     { idx: 0, start: 0.0, label: "인트로 · 오늘의 핵심 3가지" },
-    { idx: 1, start: 26.94, exAt: 67.97, label: "① かみごたえのあるやつ (씹는 맛)" },
-    { idx: 2, start: 81.37, exAt: 119.71, label: "② 意外とちょうどいい温度 (의외로 딱 좋은)" },
-    { idx: 3, start: 135.7, exAt: 170.63, label: "③ ペラふにゃっとしたやつ (얇고 말랑한)" }
+    { idx: 1, start: 26.94, exAt: 70.42, label: "① かみごたえのあるやつ (씹는 맛)" },
+    { idx: 2, start: 86.27, exAt: 124.61, label: "② 意外とちょうどいい温度 (의외로 딱 좋은)" },
+    { idx: 3, start: 146.9, exAt: 181.83, label: "③ ペラふにゃっとしたやつ (얇고 말랑한)" }
   ];
-  const TOTAL = 185.4;
+  const TOTAL = 203.88;
   const modal = document.getElementById("lecModal");
   const openBtn = document.getElementById("lecOpenBtn");
   const closeBtn = document.getElementById("lecCloseBtn");
   const lecSheetEl = document.getElementById("lecSheet");
   const lecHdrEl = modal ? modal.querySelector(".lec-hdr") : null;
   const lecA = document.getElementById("lecAudio");
+  const exprA = document.getElementById("lecExprAudio");
   const playBtn = document.getElementById("lecPlayBtn");
   const nowEl = document.getElementById("lecNow");
   const curEl = document.getElementById("lecCur");
@@ -1400,11 +1414,13 @@ document.getElementById("ytLoopSeg").addEventListener("click", () => {
   let lastIdx = -1;
 
   function fmt(s){ s=Math.max(0,Math.floor(s||0)); return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); }
+  function stopExpr(){ try { if (exprA) { exprA.pause(); exprA.currentTime = 0; } } catch(e){} document.querySelectorAll(".lec-expr").forEach(b => b.classList.remove("playing")); }
   function pauseOthers(){
     try { if (typeof stopCardAudio === "function") stopCardAudio(); } catch(e){}
     try { if (typeof player !== "undefined" && player && player.pause) player.pause(); } catch(e){}
     try { if (typeof playingId !== "undefined") { playingId = null; if (typeof renderCards === "function") renderCards(); } } catch(e){}
     try { if (typeof ytPlayer !== "undefined" && ytPlayer && ytPlayer.pauseVideo) ytPlayer.pauseVideo(); } catch(e){}
+    stopExpr();
   }
   let lecAutoCloseTimer = null;
   function cancelLecAutoClose(){ if (lecAutoCloseTimer) { clearTimeout(lecAutoCloseTimer); lecAutoCloseTimer = null; } }
@@ -1414,6 +1430,7 @@ document.getElementById("ytLoopSeg").addEventListener("click", () => {
     cancelLecAutoClose();
     modal.classList.remove("open");
     try { lecA.pause(); } catch(e){}
+    stopExpr();
   }
   window.addEventListener("resize", syncLecHdrH);
   if (lecSheetEl) {
@@ -1474,6 +1491,20 @@ document.getElementById("ytLoopSeg").addEventListener("click", () => {
     if (!s) return;
     pauseOthers(); lecA.currentTime = s.start + 0.05; lecA.play().catch(()=>{}); lastIdx = -1; update();
   }));
+  document.querySelectorAll("[data-lecexpr]").forEach(btn => btn.addEventListener("click", () => {
+    const n = Number(btn.dataset.lecexpr);
+    if (!n) return;
+    cancelLecAutoClose();
+    pauseOthers();
+    try { lecA.pause(); } catch(e){}
+    document.querySelectorAll(".lec-expr").forEach(b => b.classList.remove("playing"));
+    exprA.src = "audio/lec-expr-" + n + ".mp3";
+    try { exprA.currentTime = 0; } catch(e){}
+    btn.classList.add("playing");
+    exprA.play().catch(() => btn.classList.remove("playing"));
+  }));
+  exprA.addEventListener("ended", () => { document.querySelectorAll(".lec-expr").forEach(b => b.classList.remove("playing")); });
+  exprA.addEventListener("pause", () => { document.querySelectorAll(".lec-expr").forEach(b => b.classList.remove("playing")); });
   const _sel = document.getElementById("daySelect");
   if (_sel) _sel.addEventListener("change", refreshLecBtn);
   ["btnPrevDay","btnNextDay"].forEach(id => { const b = document.getElementById(id); if (b) b.addEventListener("click", refreshLecBtn); });
