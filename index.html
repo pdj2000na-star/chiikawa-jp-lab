@@ -632,6 +632,17 @@
   .yt-speed-val { min-width:27px; display:inline-flex; align-items:center; justify-content:center; font-size:10px; font-weight:800; color:#4A3A2B; font-variant-numeric:tabular-nums; line-height:1; }
   .yt-play-btn { flex:1 1 auto; min-width:54px; padding:0 6px; background:#DC2626; border-color:#DC2626; color:#FFFFFF; font-size:10.5px; }
   .yt-play-btn.is-playing { background:#991B1B; border-color:#991B1B; box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6); }
+
+  /* === 컨트롤러 폭 재조정 v4 (2026-12-28): 재생 54px 고정 + 속도 −/+ 28px 이상 확대 === */
+  .yt-speedgrp { flex:1 1 84px; min-width:84px; max-width:160px; }
+  .yt-speed-btn { flex:1 1 0; width:auto; min-width:28px; }
+  .yt-speed-val { flex:0 0 26px; min-width:26px; }
+  .yt-play-btn { flex:0 0 54px; width:54px; min-width:54px; max-width:54px; padding:0 2px; }
+  @media (max-width: 380px) {
+    .yt-slim-row { gap:2px; }
+    .yt-pill-btn { padding:0 2px; }
+    .yt-embed-card { padding-left:8px; padding-right:8px; }
+  }
   .yt-sync-toggle.active { background:#162622; border-color:#162622; color:#FDE047; }
   .yt-sync-adj { display:flex; flex-direction:column; gap:4px; width:100%; min-width:0; padding:5px 6px; border-radius:8px; border:1px dashed #E2D4B8; background:#FFFAF0; box-sizing:border-box; }
   .yt-sync-adj[hidden] { display:none !important; }
@@ -725,7 +736,7 @@
   <div class="yt-frame-wrap"><div id="ytPlayer"></div></div>
   <div class="yt-ctrl-row">
     <div class="yt-slim-row">
-      <button class="yt-pill-btn yt-loop-btn active" id="ytLoopSeg" type="button" aria-pressed="true">반복ON</button>
+      <button class="yt-pill-btn yt-loop-btn active" id="ytLoopSeg" type="button" aria-pressed="true">반복</button>
       <div class="yt-speedgrp" aria-label="영상 배속">
         <button class="yt-speed-btn" id="ytSpeedMinus" type="button" aria-label="배속 낮추기">−</button>
         <span class="yt-speed-val" id="ytSpeedVal">1.0x</span>
@@ -1206,7 +1217,7 @@ const CHII_DAYS = [
     desc: "제1화는 의성어가 대부분이라, 하치와레가 쉬운 초급 문장을 또렷하게 말하는 제5화로 시작해요. 원본 영상의 실제 일본어 대사 5문장입니다.",
     videoId: "cE8wVmwY7VY",
     linkId: "ytLinkD1",
-    segs: {"d1_01":[2.7,6],"d1_02":[5.7,9.2],"d1_03":[15.7,20.2],"d1_04":[23.7,28],"d1_05":[27.7,31.2]},
+    segs: {"d1_01": [2.7, 6], "d1_02": [5.7, 9.2], "d1_03": [15.7, 20.2], "d1_04": [23.7, 28], "d1_05": [25.7, 31.2]},
     lines: null,
     quizzes: null
   },
@@ -1219,7 +1230,7 @@ const CHII_DAYS = [
     desc: "책에서 본 스핑크스가 눈앞에?! 하치와레의 귀여운 감탄과 회화 표현을 원본 영상 실제 대사 5문장으로 배워요.",
     videoId: "i6d3K6ln-d4",
     linkId: "ytLinkD2",
-    segs: {"d2_01":[6.5,10.5],"d2_02":[15.5,18.5],"d2_03":[26.5,30.5],"d2_04":[35,40],"d2_05":[41,46]},
+    segs: {"d2_01": [6.5, 10.5], "d2_02": [15.5, 18.5], "d2_03": [26.5, 30.5], "d2_04": [35, 40], "d2_05": [41, 46]},
     lines: [
       { id: "d2_01", no: 1, ts: "0:06", who: "하치와레", lv: "N5", yg: "じゃん", exprJa: "〜じゃん", exprKo: "~잖아", jp: "ええ、これってあれじゃん！", pron: "에에, 코렛테 아레쟌!", ko: "어, 이거 그거잖아!", tip: "‘〜じゃん’은 ‘~잖아!’라는 친근한 구어체 표현이에요. 친구끼리 놀랄 때 아주 자주 써요.", audio: "audio/d2_01.mp3" },
       { id: "d2_02", no: 2, ts: "0:15", who: "하치와레", lv: "N4", yg: "こんなん", exprJa: "こんなん", exprKo: "이런 거", jp: "こんなんさ、<ruby>絶対<rt>ぜったい</rt></ruby>あれじゃん！", pron: "콘난사, 젯타이 아레쟌!", ko: "이런 건 말이야, 무조건 그거잖아!", tip: "‘こんなん(이런 거)’ + ‘さ(말이야)’ + ‘絶対(무조건/틀림없이)’! 0:15에서 하치와레가 벌떡 일어나는 장면이에요.", audio: "audio/d2_02.mp3" },
@@ -1233,7 +1244,7 @@ const CHII_DAYS = [
       { id: "dq2_3", q: "친구에게 ‘~잖아!’라고 말할 때 붙이는 말은?", opts: ["〜じゃん", "〜です", "〜ません"], ans: 0, exp: "‘あれじゃん!(그거잖아!)’처럼 친근한 반말에 붙여요." }
     ]
   },
-  {"key": "d3", "kind": "미니 애니", "label": "DAY 3 · 제3화 イカ／パイシチュー", "chip": "DAY 3 · 공식 애니메이션 제3화", "title": "イカ / パイシチュー (오징어 / 파이 스튜)", "desc": "よっちゃんイカ(오징어 스낵)와 파이 스튜! 치이카와와 우사기의 귀여운 식사 장면에서 씹는 맛·온도를 말하는 일본어 표현을 원본 영상 실제 대사 5문장으로 배워요.", "videoId": "a7cwqxmn7rY", "linkId": "ytLinkD3", "segs": {"d3_01": [2.7,7], "d3_02": [6.7,8.5], "d3_03": [7.7,11.2], "d3_04": [11.7,18.2], "d3_05": [50.7,54.2]}, "lines": [{"id": "d3_01", "no": 1, "ts": "0:03", "who": "치이카와", "lv": "N4", "yg": "よっちゃんイカの中身", "exprJa": "よっちゃんイカの中身", "exprKo": "용짱이카(오징어 과자) 속", "jp": "よっちゃんイカの<ruby>中身<rt>なかみ</rt></ruby>", "pron": "욧챤이카노 나카미", "ko": "용짱이카(오징어 과자) 속에는", "tip": "「中身(なかみ)」는 '속, 내용물'이에요. 과자 봉지 속에 든 걸 이야기할 때 써요.", "audio": "audio/d3_01.mp3"}, {"id": "d3_02", "no": 2, "ts": "0:07", "who": "치이카와", "lv": "N3", "yg": "ペラふにゃっとしたやつ", "exprJa": "ペラふにゃっとしたやつ", "exprKo": "얇고 말랑한 거", "jp": "ペラふにゃっとしたやつ", "pron": "페라후냣토시타 야츠", "ko": "얇고 말랑한 그거", "tip": "「ペラふにゃっ」는 얇고 살짝 흐물흐물한 모양을 흉내 내는 말이에요. 뒤에 「〜したやつ」를 붙이면 '~한 모양의 것'이 돼요.", "audio": "audio/d3_02.mp3"}, {"id": "d3_03", "no": 3, "ts": "0:08", "who": "치이카와", "lv": "N3", "yg": "かみごたえのあるやつ", "exprJa": "かみごたえのあるやつ", "exprKo": "씹는 맛이 있는 거", "jp": "かみごたえのあるやつ", "pron": "카미고타에노 아루 야츠", "ko": "씹는 맛이 있는 그거", "tip": "「かみごたえがある」는 '씹는 맛이 있다, 오래 씹을수록 맛나다'예요. 반대로 부드럽고 말랑한 건 「ふにゃっとしたやつ」!", "audio": "audio/d3_03.mp3"}, {"id": "d3_04", "no": 4, "ts": "0:13", "who": "치이카와", "lv": "N5", "yg": "カミカミ", "exprJa": "カミカミ", "exprKo": "냠냠(씹는 소리)", "jp": "カミッ、カミカミカミカミ…ごくん", "pron": "카밋, 카미카미카미카미…고쿤", "ko": "냠, 냠냠냠냠…꿀꺽", "tip": "「カミカミ」는 '냠냠' 하고 씹는 소리, 「ごくん」은 '꿀꺽' 삼키는 소리예요.", "audio": "audio/d3_04.mp3"}, {"id": "d3_05", "no": 5, "ts": "0:51", "who": "치이카와", "lv": "N4", "yg": "意外とちょうどいい温度", "exprJa": "意外とちょうどいい温度", "exprKo": "의외로 딱 좋은 온도", "jp": "<ruby>意外<rt>いがい</rt></ruby>とちょうどいい<ruby>温度<rt>おんど</rt></ruby>", "pron": "이가이토 쵸-도 이이 온도", "ko": "의외로 딱 좋은 온도", "tip": "「意外と」는 '의외로', 「ちょうどいい」는 '딱 좋다'예요. 온도·크기·시간 무엇에나 쓸 수 있어요.", "audio": "audio/d3_05.mp3"}], "quizzes": [{"id": "dq3_1", "q": "「かみごたえのあるやつ」는 어떤 뜻일까요?", "opts": ["씹는 맛이 있는 거", "아주 매운 거", "몹시 단 거"], "ans": 0, "exp": "かみごたえ = 씹는 맛, 씹는 느낌이에요!"}, {"id": "dq3_2", "q": "「意外とちょうどいい温度」의 「意外と」는 무슨 뜻일까요?", "opts": ["당연히", "의외로", "절대로"], "ans": 1, "exp": "意外と(いがいと) = 의외로, 생각보다!"}, {"id": "dq3_3", "q": "「ペラふにゃっとした」는 어떤 모양일까요?", "opts": ["두껍고 단단한 모양", "얇고 말랑한 모양", "아주 큰 모양"], "ans": 1, "exp": "ペラふにゃっ = 얇고 흐물흐물한 모양이에요!"}]}
+  {"key": "d3", "kind": "미니 애니", "label": "DAY 3 · 제3화 イカ／パイシチュー", "chip": "DAY 3 · 공식 애니메이션 제3화", "title": "イカ / パイシチュー (오징어 / 파이 스튜)", "desc": "よっちゃんイカ(오징어 스낵)와 파이 스튜! 치이카와와 우사기의 귀여운 식사 장면에서 씹는 맛·온도를 말하는 일본어 표현을 원본 영상 실제 대사 5문장으로 배워요.", "videoId": "a7cwqxmn7rY", "linkId": "ytLinkD3", "segs": {"d3_01": [2.7, 7], "d3_02": [6.7, 8.5], "d3_03": [7.7, 11.2], "d3_04": [11.7, 18.2], "d3_05": [50.7, 54.2]}, "lines": [{"id": "d3_01", "no": 1, "ts": "0:03", "who": "치이카와", "lv": "N4", "yg": "よっちゃんイカの中身", "exprJa": "よっちゃんイカの中身", "exprKo": "용짱이카(오징어 과자) 속", "jp": "よっちゃんイカの<ruby>中身<rt>なかみ</rt></ruby>", "pron": "욧챤이카노 나카미", "ko": "용짱이카(오징어 과자) 속에는", "tip": "「中身(なかみ)」는 '속, 내용물'이에요. 과자 봉지 속에 든 걸 이야기할 때 써요.", "audio": "audio/d3_01.mp3"}, {"id": "d3_02", "no": 2, "ts": "0:07", "who": "치이카와", "lv": "N3", "yg": "ペラふにゃっとしたやつ", "exprJa": "ペラふにゃっとしたやつ", "exprKo": "얇고 말랑한 거", "jp": "ペラふにゃっとしたやつ", "pron": "페라후냣토시타 야츠", "ko": "얇고 말랑한 그거", "tip": "「ペラふにゃっ」는 얇고 살짝 흐물흐물한 모양을 흉내 내는 말이에요. 뒤에 「〜したやつ」를 붙이면 '~한 모양의 것'이 돼요.", "audio": "audio/d3_02.mp3"}, {"id": "d3_03", "no": 3, "ts": "0:08", "who": "치이카와", "lv": "N3", "yg": "かみごたえのあるやつ", "exprJa": "かみごたえのあるやつ", "exprKo": "씹는 맛이 있는 거", "jp": "かみごたえのあるやつ", "pron": "카미고타에노 아루 야츠", "ko": "씹는 맛이 있는 그거", "tip": "「かみごたえがある」는 '씹는 맛이 있다, 오래 씹을수록 맛나다'예요. 반대로 부드럽고 말랑한 건 「ふにゃっとしたやつ」!", "audio": "audio/d3_03.mp3"}, {"id": "d3_04", "no": 4, "ts": "0:13", "who": "치이카와", "lv": "N5", "yg": "カミカミ", "exprJa": "カミカミ", "exprKo": "냠냠(씹는 소리)", "jp": "カミッ、カミカミカミカミ…ごくん", "pron": "카밋, 카미카미카미카미…고쿤", "ko": "냠, 냠냠냠냠…꿀꺽", "tip": "「カミカミ」는 '냠냠' 하고 씹는 소리, 「ごくん」은 '꿀꺽' 삼키는 소리예요.", "audio": "audio/d3_04.mp3"}, {"id": "d3_05", "no": 5, "ts": "0:51", "who": "치이카와", "lv": "N4", "yg": "意外とちょうどいい温度", "exprJa": "意外とちょうどいい温度", "exprKo": "의외로 딱 좋은 온도", "jp": "<ruby>意外<rt>いがい</rt></ruby>とちょうどいい<ruby>温度<rt>おんど</rt></ruby>", "pron": "이가이토 쵸-도 이이 온도", "ko": "의외로 딱 좋은 온도", "tip": "「意外と」는 '의외로', 「ちょうどいい」는 '딱 좋다'예요. 온도·크기·시간 무엇에나 쓸 수 있어요.", "audio": "audio/d3_05.mp3"}], "quizzes": [{"id": "dq3_1", "q": "「かみごたえのあるやつ」는 어떤 뜻일까요?", "opts": ["씹는 맛이 있는 거", "아주 매운 거", "몹시 단 거"], "ans": 0, "exp": "かみごたえ = 씹는 맛, 씹는 느낌이에요!"}, {"id": "dq3_2", "q": "「意外とちょうどいい温度」의 「意外と」는 무슨 뜻일까요?", "opts": ["당연히", "의외로", "절대로"], "ans": 1, "exp": "意外と(いがいと) = 의외로, 생각보다!"}, {"id": "dq3_3", "q": "「ペラふにゃっとした」는 어떤 모양일까요?", "opts": ["두껍고 단단한 모양", "얇고 말랑한 모양", "아주 큰 모양"], "ans": 1, "exp": "ペラふにゃっ = 얇고 흐물흐물한 모양이에요!"}]}
 ];
 CHII_DAYS[0].lines = CHII_D1_LINES.slice();
 CHII_DAYS[0].quizzes = CHII_D1_QUIZZES.slice();
@@ -1376,7 +1387,7 @@ let ytReady = false;
 var ytLoopOn = true;
 var ytActiveSeg = null;
 let ytLoopTimer = null;
-window.YT_SEGS = window.YT_SEGS || {}; var YT_SEGS = {"d1_01": [2.7,6], "d1_02": [5.7,9.2], "d1_03": [15.7,20.2], "d1_04": [23.7,28], "d1_05": [27.7,31.2], "d2_01": [6.5,10.5], "d2_02": [15.5,18.5], "d2_03": [26.5,30.5], "d2_04": [35,40], "d2_05": [41,46], "d3_01": [2.7,7], "d3_02": [6.7,8.5], "d3_03": [7.7,11.2], "d3_04": [11.7,18.2], "d3_05": [50.7,54.2]};
+window.YT_SEGS = window.YT_SEGS || {}; var YT_SEGS = {"d1_01": [2.7, 6], "d1_02": [5.7, 9.2], "d1_03": [15.7, 20.2], "d1_04": [23.7, 28], "d1_05": [25.7, 31.2], "d2_01": [6.5, 10.5], "d2_02": [15.5, 18.5], "d2_03": [26.5, 30.5], "d2_04": [35, 40], "d2_05": [41, 46], "d3_01": [2.7, 7], "d3_02": [6.7, 8.5], "d3_03": [7.7, 11.2], "d3_04": [11.7, 18.2], "d3_05": [50.7, 54.2]};
 
 /* === 싱크 미세조정 미니 UI (별도 localStorage 키, 기존 학습 기록 키는 건드리지 않음) === */
 var SYNC_ADJ_KEY = "chiikawa_sync_adj_v1";
@@ -1634,7 +1645,7 @@ function ytUpdateLoopBtn(){
   if (!lb) return;
   lb.classList.toggle("active", !!ytLoopOn);
   lb.setAttribute("aria-pressed", String(!!ytLoopOn));
-  lb.textContent = ytLoopOn ? "반복ON" : "반복";
+  lb.textContent = "반복";
 }
 function ytSpeedApply(){
   var lbl = document.getElementById("ytSpeedVal");
