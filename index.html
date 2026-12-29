@@ -631,6 +631,8 @@
     font-size:12px; font-weight:800; line-height:1; padding:0; cursor:pointer; font-family:inherit;
   }
   .yt-speed-btn:active { background:rgba(128,128,128,.22); }
+  .yt-speed-btn:disabled { opacity:.45; cursor:default; }
+  .yt-speed-btn:disabled:active { background:transparent; }
   .yt-speed-val { flex:0 0 30px; min-width:30px; display:inline-flex; align-items:center; justify-content:center; font-size:10px; font-weight:800; color:#4A3A2B; font-variant-numeric:tabular-nums; line-height:1; }
   .yt-play-btn { flex:2.59 1 0; width:auto; min-width:0; max-width:none; padding:0 6px; background:#DC2626; border-color:#DC2626; color:#FFFFFF; font-size:10.5px; }
   .yt-play-btn.is-playing { background:#991B1B; border-color:#991B1B; box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6); }
@@ -759,7 +761,7 @@
   </div>
 </div>
 
-  <button class="lec-open-btn hidden" id="lecOpenBtn" type="button">🎓 원포인트 미니 강의 열기 (3분 38초) ▶</button>
+  <button class="lec-open-btn hidden" id="lecOpenBtn" type="button">🎓 원포인트 미니 강의 열기 (3분 19초) ▶</button>
   <div class="study-ctrl-row" id="pronToggleRow">
     <button class="play-all-btn" id="btnChiiPlayAll" type="button">▶ 전체 듣기</button>
     <button class="pron-toggle" id="btnPronToggle" type="button">한글 발음 ON</button>
@@ -1677,6 +1679,11 @@ function ytUpdateLoopBtn(){
 function ytSpeedApply(){
   var lbl = document.getElementById("ytSpeedVal");
   if (lbl) lbl.textContent = YT_SPEED_LABELS[ytSpeedIdx];
+  var sm = document.getElementById("ytSpeedMinus");
+  var sp = document.getElementById("ytSpeedPlus");
+  var atMin = ytSpeedIdx <= 0, atMax = ytSpeedIdx >= YT_SPEEDS.length - 1;
+  if (sm) { sm.disabled = atMin; sm.setAttribute("aria-disabled", String(atMin)); }
+  if (sp) { sp.disabled = atMax; sp.setAttribute("aria-disabled", String(atMax)); }
   if (ytReady && ytPlayer && ytPlayer.setPlaybackRate) { try { ytPlayer.setPlaybackRate(YT_SPEEDS[ytSpeedIdx]); } catch (e) {} }
 }
 function ytRenderPlayBtn(playing){
@@ -1700,10 +1707,11 @@ function ytSyncPaneSet(open){
   var sm = document.getElementById("ytSpeedMinus");
   var sp = document.getElementById("ytSpeedPlus");
   var st = document.getElementById("ytSyncToggle");
-  if (sm) sm.addEventListener("click", function(){ ytSpeedIdx = (ytSpeedIdx + YT_SPEEDS.length - 1) % YT_SPEEDS.length; ytSpeedApply(); });
-  if (sp) sp.addEventListener("click", function(){ ytSpeedIdx = (ytSpeedIdx + 1) % YT_SPEEDS.length; ytSpeedApply(); });
+  if (sm) sm.addEventListener("click", function(){ if (ytSpeedIdx > 0) { ytSpeedIdx -= 1; ytSpeedApply(); } });
+  if (sp) sp.addEventListener("click", function(){ if (ytSpeedIdx < YT_SPEEDS.length - 1) { ytSpeedIdx += 1; ytSpeedApply(); } });
   if (st) st.addEventListener("click", function(){ var b = document.getElementById("ytSyncAdj"); ytSyncPaneSet(!!(b && b.hidden)); });
   ytUpdateLoopBtn();
+  ytSpeedApply();
 })();
 
 document.getElementById("ytBack2").addEventListener("click", () => {
@@ -1757,8 +1765,8 @@ if (typeof ytUpdateLoopBtn === "function") ytUpdateLoopBtn();
       <div class="lec-ptop">
         <button class="lec-play" id="lecPlayBtn" type="button">▶</button>
         <div style="flex:1;min-width:0">
-          <div class="lec-now" id="lecNow">재생을 눌러 시작해 보세요 (3:38)</div>
-          <div class="lec-time"><span id="lecCur">0:00</span> / <span id="lecTot">3:38</span></div>
+          <div class="lec-now" id="lecNow">재생을 눌러 시작해 보세요 (3:19)</div>
+          <div class="lec-time"><span id="lecCur">0:00</span> / <span id="lecTot">3:19</span></div>
         </div>
       </div>
       <div class="lec-bar-wrap" id="lecBarWrap"><div class="lec-bar-bg"><div class="lec-bar-fill" id="lecBarFill"></div></div></div>
@@ -1789,7 +1797,7 @@ if (typeof ytUpdateLoopBtn === "function") ytUpdateLoopBtn();
       <div class="lec-card" id="lecCard2">
         <div class="lec-star">★</div>
         <div class="lec-head"><span class="lec-badge">POINT 2 · #2</span><span class="lec-btns"><button class="lec-expr" data-lecexpr="2" type="button">표현 듣기 🔊</button><button class="lec-jump" data-lecjump="2" type="button">강의 듣기 ▶</button></span></div>
-        <div class="lec-jp"><ruby>自由<rt>じゆう</rt></ruby>に<ruby>声<rt>こえ</rt></ruby>を<ruby>出<rt>だ</rt></ruby>して<span class="lec-hl"><ruby>楽<rt>たの</rt></ruby>しんでくれ<svg class="lec-mark" viewBox="0 0 130 12" preserveAspectRatio="none"><path d="M2,8 Q44,2 86,7 T128,5"/></svg></span>。</div>
+        <div class="lec-jp"><span class="lec-hl"><ruby>自由<rt>じゆう</rt></ruby>に<ruby>声<rt>こえ</rt></ruby>を<ruby>出<rt>だ</rt></ruby>して<svg class="lec-mark" viewBox="0 0 150 12" preserveAspectRatio="none"><path d="M2,8 Q48,2 96,7 T148,5"/></svg></span><ruby>楽<rt>たの</rt></ruby>しんでくれ。</div>
         <div class="lec-ko">자유롭게 목소리를 내며 즐겨라.</div>
         <div class="lec-box tip"><div class="lec-bt">✏️ 선생님 핵심 팁</div><div class="lec-bx"><b><ruby>自由<rt>じゆう</rt></ruby>に</b> = 자유롭게. <b><ruby>声<rt>こえ</rt></ruby>を<ruby>出<rt>だ</rt></ruby>す</b> = 목소리를 내다. <b>〜てくれ</b> = '~해라' 하고 다정하게 부탁하는 말투.</div></div>
         <div class="lec-box ex"><div class="lec-bt">🧩 응용 예문</div><div class="lec-exi"><b><ruby>自由<rt>じゆう</rt></ruby>に<ruby>歌<rt>うた</rt></ruby>って</b><span>자유롭게 노래하고</span></div><div class="lec-exi"><b><ruby>自由<rt>じゆう</rt></ruby>に<ruby>楽<rt>たの</rt></ruby>しんで</b><span>자유롭게 즐겨</span></div></div>
@@ -1811,11 +1819,11 @@ if (typeof ytUpdateLoopBtn === "function") ytUpdateLoopBtn();
 (function(){
   const SECS = [
     { idx: 0, start: 0.0, label: "인트로 · 오늘의 핵심 3가지" },
-    { idx: 1, start: 30.49, exAt: 68.8, label: "① エールを送ろう (응원을 보내자)" },
-    { idx: 2, start: 88.36, exAt: 133.09, label: "② 自由に声を出して (자유롭게 목소리를 내서)" },
-    { idx: 3, start: 154.58, exAt: 199.43, label: "③ 思いっきり声を出して (마음껏 목소리를 내고)" }
+    { idx: 1, start: 28.14, exAt: 64.93, label: "① エールを送ろう (응원을 보내자)" },
+    { idx: 2, start: 80.59, exAt: 120.32, label: "② 自由に声を出して (자유롭게 목소리를 내서)" },
+    { idx: 3, start: 139.5, exAt: 180.43, label: "③ 思いっきり声を出して (마음껏 목소리를 내고)" }
   ];
-  const TOTAL = 217.87;
+  const TOTAL = 199.27;
   const modal = document.getElementById("lecModal");
   const openBtn = document.getElementById("lecOpenBtn");
   const closeBtn = document.getElementById("lecCloseBtn");
