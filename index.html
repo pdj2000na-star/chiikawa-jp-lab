@@ -571,9 +571,11 @@
 .lec-mark path { fill: none; stroke: #fb7185; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 260; stroke-dashoffset: 260; transition: stroke-dashoffset .75s ease; }
 .lec-card.s1 .lec-hl { background: rgba(253,224,71,0.22); color: #fef9c3; }
 .lec-card.s1 .lec-mark path { stroke-dashoffset: 0; }
-.lec-star { position: absolute; right: 12px; top: 42px; font-size: 24px; color: #fde047; opacity: 0; transform: scale(.3) rotate(-25deg); transition: all .45s ease; pointer-events: none; }
+.lec-star { position: absolute; right: 12px; top: 84px; font-size: 24px; color: #fde047; opacity: 0; transform: scale(.3) rotate(-25deg); transition: all .45s ease; pointer-events: none; }
 .lec-card.s1 .lec-star { opacity: 1; transform: scale(1) rotate(8deg); }
 .lec-ko { font-size: 13px; color: #7dd3fc; margin-bottom: 8px; }
+.lec-card .ch-top { margin: 0 0 8px; }
+.lec-card .ch-ko { color: #7dd3fc; }
 .lec-box {
   background: rgba(14,23,21,0.58); border: 1px dashed #3d6359; border-radius: 10px;
   padding: 9px 11px; margin-top: 7px; opacity: .45; transition: all .4s ease;
@@ -703,7 +705,7 @@
   svg.pen-svg{position:absolute;left:0;top:0;pointer-events:none;z-index:3;overflow:visible;}
   .lec-card .pen-hl{position:absolute;z-index:2;pointer-events:none;background:rgba(255,224,102,.42);border-radius:5px;opacity:0;transform:scaleX(.06);transform-origin:left center;transition:transform .5s ease,opacity .25s}
   .lec-card .pen-hl.on{opacity:1;transform:scaleX(1)}
-  .lec-card .lec-pointer{position:absolute;left:0;top:0;width:40px;height:auto;opacity:0;pointer-events:none;z-index:5;transition:opacity .2s,left .35s ease,top .35s ease;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4));}
+  .lec-card .lec-pointer{position:absolute;left:0;top:0;width:30px;height:auto;opacity:0;pointer-events:none;z-index:5;transition:opacity .2s,left .35s ease,top .35s ease;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4));}
   .lec-card .lec-pointer.show{opacity:1}
 </style>
 </head>
@@ -1279,7 +1281,7 @@ const CHII_DAYS = [
   },
   {"key": "d3", "kind": "미니 애니", "label": "DAY 3 · 제3화 イカ／パイシチュー", "chip": "DAY 3 · 공식 애니메이션 제3화", "title": "イカ / パイシチュー (오징어 / 파이 스튜)", "desc": "よっちゃんイカ(오징어 스낵)와 파이 스튜! 치이카와와 우사기의 귀여운 식사 장면에서 씹는 맛·온도를 말하는 일본어 표현을 원본 영상 실제 대사 5문장으로 배워요.", "videoId": "a7cwqxmn7rY", "linkId": "ytLinkD3", "segs": {"d3_01": [2.7, 7], "d3_02": [6.7, 8.5], "d3_03": [7.7, 11.2], "d3_04": [11.7, 18.2], "d3_05": [50.7, 54.2]}, "lines": [{"id": "d3_01", "no": 1, "ts": "0:03", "who": "치이카와", "lv": "N4", "yg": "よっちゃんイカの中身", "exprJa": "よっちゃんイカの中身", "exprKo": "용짱이카(오징어 과자) 속", "jp": "よっちゃんイカの<ruby>中身<rt>なかみ</rt></ruby>", "pron": "욧챤이카노 나카미", "ko": "용짱이카(오징어 과자) 속에는", "tip": "「中身(なかみ)」는 '속, 내용물'이에요. 과자 봉지 속에 든 걸 이야기할 때 써요.", "audio": "audio/d3_01.mp3"}, {"id": "d3_02", "no": 2, "ts": "0:07", "who": "치이카와", "lv": "N3", "yg": "ペラふにゃっとしたやつ", "exprJa": "ペラふにゃっとしたやつ", "exprKo": "얇고 말랑한 거", "jp": "ペラふにゃっとしたやつ", "pron": "페라후냣토시타 야츠", "ko": "얇고 말랑한 그거", "tip": "「ペラふにゃっ」는 얇고 살짝 흐물흐물한 모양을 흉내 내는 말이에요. 뒤에 「〜したやつ」를 붙이면 '~한 모양의 것'이 돼요.", "audio": "audio/d3_02.mp3"}, {"id": "d3_03", "no": 3, "ts": "0:08", "who": "치이카와", "lv": "N3", "yg": "かみごたえのあるやつ", "exprJa": "かみごたえのあるやつ", "exprKo": "씹는 맛이 있는 거", "jp": "かみごたえのあるやつ", "pron": "카미고타에노 아루 야츠", "ko": "씹는 맛이 있는 그거", "tip": "「かみごたえがある」는 '씹는 맛이 있다, 오래 씹을수록 맛나다'예요. 반대로 부드럽고 말랑한 건 「ふにゃっとしたやつ」!", "audio": "audio/d3_03.mp3"}, {"id": "d3_04", "no": 4, "ts": "0:13", "who": "치이카와", "lv": "N5", "yg": "カミカミ", "exprJa": "カミカミ", "exprKo": "냠냠(씹는 소리)", "jp": "カミッ、カミカミカミカミ…ごくん", "pron": "카밋, 카미카미카미카미…고쿤", "ko": "냠, 냠냠냠냠…꿀꺽", "tip": "「カミカミ」는 '냠냠' 하고 씹는 소리, 「ごくん」은 '꿀꺽' 삼키는 소리예요.", "audio": "audio/d3_04.mp3"}, {"id": "d3_05", "no": 5, "ts": "0:51", "who": "치이카와", "lv": "N4", "yg": "意外とちょうどいい温度", "exprJa": "意外とちょうどいい温度", "exprKo": "의외로 딱 좋은 온도", "jp": "<ruby>意外<rt>いがい</rt></ruby>とちょうどいい<ruby>温度<rt>おんど</rt></ruby>", "pron": "이가이토 쵸-도 이이 온도", "ko": "의외로 딱 좋은 온도", "tip": "「意外と」는 '의외로', 「ちょうどいい」는 '딱 좋다'예요. 온도·크기·시간 무엇에나 쓸 수 있어요.", "audio": "audio/d3_05.mp3"}], "quizzes": [{"id": "dq3_1", "q": "「かみごたえのあるやつ」는 어떤 뜻일까요?", "opts": ["씹는 맛이 있는 거", "아주 매운 거", "몹시 단 거"], "ans": 0, "exp": "かみごたえ = 씹는 맛, 씹는 느낌이에요!"}, {"id": "dq3_2", "q": "「意外とちょうどいい温度」의 「意外と」는 무슨 뜻일까요?", "opts": ["당연히", "의외로", "절대로"], "ans": 1, "exp": "意外と(いがいと) = 의외로, 생각보다!"}, {"id": "dq3_3", "q": "「ペラふにゃっとした」는 어떤 모양일까요?", "opts": ["두껍고 단단한 모양", "얇고 말랑한 모양", "아주 큰 모양"], "ans": 1, "exp": "ペラふにゃっ = 얇고 흐물흐물한 모양이에요!"}]},
   {"key": "d4", "kind": "극장판 공식", "label": "DAY 4 · 영화 人魚の島のひみつ 応援上映", "chip": "DAY 4 · 극장판 공식 영상", "title": "映画ちいかわ 人魚の島のひみつ · 応援上映の楽しみ方", "desc": "극장판 『映画ちいかわ 人魚の島のひみつ』 응원 상영회를 200% 즐기는 방법! ラッコ가 알려 주는 응원·목소리·신나는 마무리 표현을 원본 영상 실제 대사 3문장으로 배워요.", "videoId": "yWHpH5Ny6ck", "linkId": "ytLinkD4", "segs": {"d4_01": [8.7, 11.5], "d4_02": [33.7, 37.0], "d4_03": [70.7, 75.2]}, "lines": [{"id": "d4_01", "no": 1, "ts": "0:09", "who": "ラッコ", "lv": "N4", "yg": "エールを送ろう", "exprJa": "エールを送ろう", "exprKo": "응원을 보내자", "jp": "がんばるみんなにエールを<ruby>送<rt>おく</rt></ruby>ろう！", "pron": "간바루 민나니 에-루오 오쿠로-!", "ko": "힘내는 모두에게 응원을 보내자!", "tip": "「エールを送る(エールをおくる)」는 '응원을 보내다'예요. みんな는 모두, がんばる는 힘내다라는 뜻이에요.", "audio": "audio/d4_01.mp3"}, {"id": "d4_02", "no": 2, "ts": "0:34", "who": "ラッコ", "lv": "N3", "yg": "自由に声を出して", "exprJa": "自由に声を出して", "exprKo": "자유롭게 목소리를 내서", "jp": "<ruby>自由<rt>じゆう</rt></ruby>に<ruby>声<rt>こえ</rt></ruby>を<ruby>出<rt>だ</rt></ruby>して<ruby>楽<rt>たの</rt></ruby>しんでくれ。", "pron": "지유-니 코에오 다시테 타노신데쿠레.", "ko": "자유롭게 목소리를 내며 즐겨라.", "tip": "「自由に」는 '자유롭게', 「楽しんでくれ」는 '즐겨라'라는 다정한 부탁 말투예요. 声を出す는 목소리를 내다예요.", "audio": "audio/d4_02.mp3"}, {"id": "d4_03", "no": 3, "ts": "1:11", "who": "ラッコ", "lv": "N4", "yg": "思いっきり声を出して", "exprJa": "思いっきり声を出して", "exprKo": "마음껏 목소리를 내고", "jp": "あとは<ruby>思<rt>おも</rt></ruby>いっきり<ruby>声<rt>こえ</rt></ruby>を<ruby>出<rt>だ</rt></ruby>して<ruby>盛<rt>も</rt></ruby>り<ruby>上<rt>あ</rt></ruby>がろう！", "pron": "아토와 오모잇키리 코에오 다시테 모리아가로-!", "ko": "이제 마음껏 목소리를 내며 신나게 즐기자!", "tip": "「思いっきり」는 '마음껏, 있는 힘껏', 「盛り上がろう」는 '신나게 즐기자'예요. あとは는 '이제 남은 건'이라는 뜻이에요.", "audio": "audio/d4_03.mp3"}], "quizzes": [{"id": "dq4_1", "q": "「エールを送ろう！」의 「エール」는 무슨 뜻일까요?", "opts": ["응원", "선물", "편지"], "ans": 0, "exp": "エール = 응원! エールを送る = 응원을 보내다예요."}, {"id": "dq4_2", "q": "「自由に声を出して」의 「自由に」는 무슨 뜻일까요?", "opts": ["조용히", "자유롭게", "혼자서"], "ans": 1, "exp": "自由(じゆう) = 자유, 自由に = 자유롭게!"}, {"id": "dq4_3", "q": "「思いっきり」는 어떤 뜻일까요?", "opts": ["살짝", "천천히", "마음껏·있는 힘껏"], "ans": 2, "exp": "思いっきり = 마음껏, 있는 힘껏!"}]},
-  {"key": "d5", "kind": "극장판 공식", "label": "DAY 5 · 영화 人魚の島のひみつ 応援上映 ②", "chip": "DAY 5 · 극장판 공식 영상", "title": "映画ちいかわ 人魚の島のひみつ · 応援上映の楽しみ方 ②", "desc": "극장판 『映画ちいかわ 人魚の島のひみつ』 응원 상영회 2탄! ラッコ가 알려 주는 '알려 줬으면 해' · '어떻게든 돼라!' · '준비됐나?' 실제 대사를 3문장으로 배워요.", "videoId": "yWHpH5Ny6ck", "linkId": "ytLinkD5", "segs": {"d5_01": [15.2, 18.2], "d5_02": [75.7, 77.5], "d5_03": [78.7, 84.0]}, "lines": [{"id": "d5_01", "no": 1, "ts": "0:15", "who": "ラッコ", "lv": "N4", "yg": "教えてほしい", "exprJa": "教えてほしい", "exprKo": "알려 줬으면 해", "jp": "<ruby>危険<rt>きけん</rt></ruby>が<ruby>迫<rt>せま</rt></ruby>ったら<span class=\"exp-hl\"><ruby>教<rt>おし</rt></ruby>えてほしい</span>。", "pron": "키켄가 세맛타라 오시에테호시-。", "ko": "위험이 닥치면 알려 줬으면 해.", "tip": "「教えてほしい」는 '알려 줬으면 해'예요. 教える(알려 주다)에 〜てほしい(해 줬으면 해)가 붙었어요. 危険が迫る는 '위험이 닥치다'예요.", "audio": "audio/d5_01.mp3"}, {"id": "d5_02", "no": 2, "ts": "1:16", "who": "ラッコ", "lv": "N4", "yg": "なんとかなる", "exprJa": "なんとかなる", "exprKo": "어떻게든 된다", "jp": "<span class=\"exp-hl\">なんとかなれーッ</span>！", "pron": "난토카 나레-!", "ko": "어떻게든 돼라-!", "tip": "대사는 '어떻게든 돼라!' 하고 힘차게 외치는 명령형 なんとかなれーッ！예요. 원래 표현은 なんとかなる, '어떻게든 된다'라는 뜻이에요.", "audio": "audio/d5_02.mp3"}, {"id": "d5_03", "no": 3, "ts": "1:19", "who": "ラッコ", "lv": "N4", "yg": "準備はいいか", "exprJa": "準備はいいか", "exprKo": "준비됐나?", "jp": "さあ、<span class=\"exp-hl\"><ruby>準備<rt>じゅんび</rt></ruby>はいいか</span>？<ruby>出発<rt>しゅっぱつ</rt></ruby>だ！", "pron": "사-、준비와 이이카? 슛파츠다!", "ko": "자, 준비됐나? 출발이다!", "tip": "準備는 '준비', 出発는 '출발'이에요. 「準備はいいか？」는 '준비됐나?' 하고 묻는 말이에요.", "audio": "audio/d5_03.mp3"}], "quizzes": [{"id": "dq5_1", "q": "「教えてほしい」는 무슨 뜻일까요?", "opts": ["알려 줬으면 해", "가르쳐 줄게", "보여 줬으면 해"], "ans": 0, "exp": "教えてほしい = 알려 줬으면 해! 教える(알려 주다) + 〜てほしい"}, {"id": "dq5_2", "q": "「なんとかなる」의 뜻은 무엇일까요?", "opts": ["아무것도 안 된다", "항상 그대로다", "어떻게든 된다"], "ans": 2, "exp": "なんとかなる = 어떻게든 된다! 대사 なんとかなれーッ！는 명령형이에요."}, {"id": "dq5_3", "q": "「準備はいいか？」는 무슨 뜻일까요?", "opts": ["준비됐나?", "출발은 언제야?", "준비가 다 됐다"], "ans": 0, "exp": "準備(じゅんび) = 준비. 準備はいいか？ = 준비됐나?"}]}
+  {"key": "d5", "kind": "극장판 공식", "label": "DAY 5 · 영화 人魚の島のひみつ 応援上映 ②", "chip": "DAY 5 · 극장판 공식 영상", "title": "映画ちいかわ 人魚の島のひみつ · 応援上映の楽しみ方 ②", "desc": "극장판 『映画ちいかわ 人魚の島のひみつ』 응원 상영회 2탄! ラッコ가 알려 주는 '알려 줬으면 해' · '어떻게든 돼라!' · '준비됐나?' 실제 대사를 3문장으로 배워요.", "videoId": "yWHpH5Ny6ck", "linkId": "ytLinkD5", "segs": {"d5_01": [15.2, 18.2], "d5_02": [75.7, 78.5], "d5_03": [78.7, 84.0]}, "lines": [{"id": "d5_01", "no": 1, "ts": "0:15", "who": "ラッコ", "lv": "N4", "yg": "教えてほしい", "exprJa": "教えてほしい", "exprKo": "알려 줬으면 해", "jp": "<ruby>危険<rt>きけん</rt></ruby>が<ruby>迫<rt>せま</rt></ruby>ったら<span class=\"exp-hl\"><ruby>教<rt>おし</rt></ruby>えてほしい</span>。", "pron": "키켄가 세맛타라 오시에테호시-。", "ko": "위험이 닥치면 알려 줬으면 해.", "tip": "「教えてほしい」는 '알려 줬으면 해'예요. 教える(알려 주다)에 〜てほしい(해 줬으면 해)가 붙었어요. 危険が迫る는 '위험이 닥치다'예요.", "audio": "audio/d5_01.mp3"}, {"id": "d5_02", "no": 2, "ts": "1:16", "who": "ラッコ", "lv": "N4", "yg": "なんとかなる", "exprJa": "なんとかなる", "exprKo": "어떻게든 된다", "jp": "<span class=\"exp-hl\">なんとかなれーッ</span>！", "pron": "난토카 나레-!", "ko": "어떻게든 돼라-!", "tip": "대사는 '어떻게든 돼라!' 하고 힘차게 외치는 명령형 なんとかなれーッ！예요. 원래 표현은 なんとかなる, '어떻게든 된다'라는 뜻이에요.", "audio": "audio/d5_02.mp3"}, {"id": "d5_03", "no": 3, "ts": "1:19", "who": "ラッコ", "lv": "N4", "yg": "準備はいいか", "exprJa": "準備はいいか", "exprKo": "준비됐나?", "jp": "さあ、<span class=\"exp-hl\"><ruby>準備<rt>じゅんび</rt></ruby>はいいか</span>？<ruby>出発<rt>しゅっぱつ</rt></ruby>だ！", "pron": "사-、준비와 이이카? 슛파츠다!", "ko": "자, 준비됐나? 출발이다!", "tip": "準備는 '준비', 出発는 '출발'이에요. 「準備はいいか？」는 '준비됐나?' 하고 묻는 말이에요.", "audio": "audio/d5_03.mp3"}], "quizzes": [{"id": "dq5_1", "q": "「教えてほしい」는 무슨 뜻일까요?", "opts": ["알려 줬으면 해", "가르쳐 줄게", "보여 줬으면 해"], "ans": 0, "exp": "教えてほしい = 알려 줬으면 해! 教える(알려 주다) + 〜てほしい"}, {"id": "dq5_2", "q": "「なんとかなる」의 뜻은 무엇일까요?", "opts": ["아무것도 안 된다", "항상 그대로다", "어떻게든 된다"], "ans": 2, "exp": "なんとかなる = 어떻게든 된다! 대사 なんとかなれーッ！는 명령형이에요."}, {"id": "dq5_3", "q": "「準備はいいか？」는 무슨 뜻일까요?", "opts": ["준비됐나?", "출발은 언제야?", "준비가 다 됐다"], "ans": 0, "exp": "準備(じゅんび) = 준비. 準備はいいか？ = 준비됐나?"}]}
 ];
 CHII_DAYS[0].lines = CHII_D1_LINES.slice();
 CHII_DAYS[0].quizzes = CHII_D1_QUIZZES.slice();
@@ -1307,6 +1309,7 @@ function applyChiikawaDay(idx){
   currentDayIdx = Math.max(0, Math.min(CHII_DAYS.length - 1, idx));
   const d = getCurDay();
   { const _ts = document.getElementById("tabStudy"); if (_ts) _ts.textContent = d.lines.length + "문장 학습"; }
+  { const _tq2 = document.getElementById("tabQuiz"); if (_tq2) _tq2.textContent = "퀴즈 (" + d.quizzes.length + ")"; }
   try { if (typeof stopChiiPlayAll === "function") stopChiiPlayAll(); } catch(e){}
   window.__chiiPlayingIdx = -1;
   window.__ytSyncLineId = null;
@@ -1429,7 +1432,7 @@ let ytReady = false;
 var ytLoopOn = true;
 var ytActiveSeg = null;
 let ytLoopTimer = null;
-window.YT_SEGS = window.YT_SEGS || {}; var YT_SEGS = {"d1_01": [2.7, 6], "d1_02": [5.7, 9.2], "d1_03": [15.7, 20.2], "d1_04": [23.7, 28], "d1_05": [25.7, 31.2], "d2_01": [6.5, 10.5], "d2_02": [15.5, 18.5], "d2_03": [26.5, 30.5], "d2_04": [35, 40], "d2_05": [41, 46], "d3_01": [2.7, 7], "d3_02": [6.7, 8.5], "d3_03": [7.7, 11.2], "d3_04": [11.7, 18.2], "d3_05": [50.7, 54.2], "d4_01": [8.7, 11.5], "d4_02": [33.7, 37.0], "d4_03": [70.7, 75.2], "d5_01": [15.2, 18.2], "d5_02": [75.7, 77.5], "d5_03": [78.7, 84.0]};
+window.YT_SEGS = window.YT_SEGS || {}; var YT_SEGS = {"d1_01": [2.7, 6], "d1_02": [5.7, 9.2], "d1_03": [15.7, 20.2], "d1_04": [23.7, 28], "d1_05": [25.7, 31.2], "d2_01": [6.5, 10.5], "d2_02": [15.5, 18.5], "d2_03": [26.5, 30.5], "d2_04": [35, 40], "d2_05": [41, 46], "d3_01": [2.7, 7], "d3_02": [6.7, 8.5], "d3_03": [7.7, 11.2], "d3_04": [11.7, 18.2], "d3_05": [50.7, 54.2], "d4_01": [8.7, 11.5], "d4_02": [33.7, 37.0], "d4_03": [70.7, 75.2], "d5_01": [15.2, 18.2], "d5_02": [75.7, 78.5], "d5_03": [78.7, 84.0]};
 
 /* === 싱크 미세조정 미니 UI (별도 localStorage 키, 기존 학습 기록 키는 건드리지 않음) === */
 var SYNC_ADJ_KEY = "chiikawa_sync_adj_v1";
@@ -1800,6 +1803,7 @@ if (typeof ytUpdateLoopBtn === "function") ytUpdateLoopBtn();
     <div class="lec-cards">
       <div class="lec-card" id="lecCard1">
         <div class="lec-star">★</div>
+        <div class="ch-top lec-expr-row"><span class="ch-main"><span class="ch-no">#1</span><span class="ch-expr">教えてほしい</span></span><span class="ch-meta"><span class="lv-badge lv-n4">N4</span><span class="ch-ko">알려 줬으면 해</span></span></div>
         <div class="lec-head"><span class="lec-badge">POINT 1 · #1</span><span class="lec-btns"><button class="lec-expr" data-lecexpr="1" type="button">표현 듣기 🔊</button><button class="lec-jump" data-lecjump="1" type="button">강의 듣기 ▶</button></span></div>
         <div class="lec-jp"><ruby>危険<rt>きけん</rt></ruby>が<ruby>迫<rt>せま</rt></ruby>ったら<span class="lec-hl"><ruby>教<rt>おし</rt></ruby>えてほしい<svg class="lec-mark" viewBox="0 0 150 12" preserveAspectRatio="none"><path d="M2,8 Q48,2 96,7 T148,5"/></svg></span>。</div>
         <div class="lec-ko">위험이 닥치면 알려 줬으면 해.</div>
@@ -1808,6 +1812,7 @@ if (typeof ytUpdateLoopBtn === "function") ytUpdateLoopBtn();
       </div>
       <div class="lec-card" id="lecCard2">
         <div class="lec-star">★</div>
+        <div class="ch-top lec-expr-row"><span class="ch-main"><span class="ch-no">#2</span><span class="ch-expr">なんとかなる</span></span><span class="ch-meta"><span class="lv-badge lv-n4">N4</span><span class="ch-ko">어떻게든 된다</span></span></div>
         <div class="lec-head"><span class="lec-badge">POINT 2 · #2</span><span class="lec-btns"><button class="lec-expr" data-lecexpr="2" type="button">표현 듣기 🔊</button><button class="lec-jump" data-lecjump="2" type="button">강의 듣기 ▶</button></span></div>
         <div class="lec-jp"><span class="lec-hl">なんとかなれーッ<svg class="lec-mark" viewBox="0 0 150 12" preserveAspectRatio="none"><path d="M2,8 Q48,2 96,7 T148,5"/></svg></span>！</div>
         <div class="lec-ko">어떻게든 돼라-!</div>
@@ -1955,7 +1960,7 @@ if (typeof ytUpdateLoopBtn === "function") ytUpdateLoopBtn();
 
 
 <script>
-/* 2026-12-30 판서(5색 랜덤·직전 색 제외) + 나무 지시봉(두드리기 tap / 밑줄 따라가기 slide-follow) */
+/* 2026-12-30 판서(5색 랜덤·직전 색 제외) + 나무 지시봉(두드리기 tap) — v2: 예문 지시봉 제거·타원 2바퀴만·예문 2개 밑줄 */
 (function(){
   var PALETTE = ["#E03131","#1C7ED6","#2B8A3E","#E64980","#F08C00"];
   var lastColor = null;
@@ -1972,12 +1977,46 @@ if (typeof ytUpdateLoopBtn === "function") ytUpdateLoopBtn();
     return p;
   }
   function fade(p, delay){ setTimeout(function(){ p.style.transition = "opacity .7s"; p.style.opacity = "0"; }, delay||2600); }
-  function ptr(card){ var p = card.querySelector("img.lec-pointer"); if(!p){ p = document.createElement("img"); p.className="lec-pointer"; p.src="wood-pointer.png"; p.alt=""; p.setAttribute("aria-hidden","true"); card.appendChild(p);} return p; }
+  function ptr(card){ var p = card.querySelector("img.lec-pointer"); if(!p){ p = document.createElement("img"); p.className = "lec-pointer"; p.src = "wood-pointer.png"; p.alt = ""; p.setAttribute("aria-hidden","true"); card.appendChild(p);} return p; }
   function go(p, x, y, ms){ p.style.transitionDuration = (ms===0?"0ms":(ms||350)+"ms"); p.style.left = x+"px"; p.style.top = y+"px"; }
   function clear(card){
     var s = card.querySelector("svg.pen-svg"); if (s) s.innerHTML = "";
     var old = card.querySelectorAll(".pen-hl"); for (var i=0;i<old.length;i++) old[i].remove();
     var q = card.querySelector("img.lec-pointer"); if (q) q.classList.remove("show");
+  }
+  /* 지시봉(30px)이 문장·해설 글자에 겹치지 않도록 글자 영역을 피해 위치를 잡는다 */
+  function textRects(card){
+    var out = [];
+    [".lec-jp", ".lec-ko"].forEach(function(sel){
+      var root = card.querySelector(sel); if (!root) return;
+      var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), n;
+      while ((n = w.nextNode())) {
+        if (!n.nodeValue.trim()) continue;
+        var r = document.createRange(); r.selectNodeContents(n);
+        var rr = r.getClientRects();
+        for (var i=0;i<rr.length;i++) if (rr[i].width>1 && rr[i].height>1) out.push(rr[i]);
+      }
+    });
+    return out;
+  }
+  function safeTop(card, texts, lx, top){
+    var cr = card.getBoundingClientRect();
+    function hit(t){
+      var x1=cr.left+lx+1, y1=cr.top+t+1, x2=cr.left+lx+29, y2=cr.top+t+16;
+      for (var i=0;i<texts.length;i++){ var r=texts[i]; if (x1<r.right && x2>r.left && y1<r.bottom && y2>r.top) return true; }
+      return false;
+    }
+    var y = top;
+    for (var k=0;k<10 && hit(y); k++) y -= 1;
+    return y;
+  }
+  function ellipsePath(cx, cy, rx, ry){
+    var k = 0.5523;
+    return "M"+(cx-rx)+","+cy+
+      " C"+(cx-rx)+","+(cy-k*ry)+" "+(cx-k*rx)+","+(cy-ry)+" "+cx+","+(cy-ry)+
+      " C"+(cx+k*rx)+","+(cy-ry)+" "+(cx+rx)+","+(cy-k*ry)+" "+(cx+rx)+","+cy+
+      " C"+(cx+rx)+","+(cy+k*ry)+" "+(cx+k*rx)+","+(cy+ry)+" "+cx+","+(cy+ry)+
+      " C"+(cx-k*rx)+","+(cy+ry)+" "+(cx-rx)+","+(cy+k*ry)+" "+(cx-rx)+","+cy+" Z";
   }
   window.__lecPenCue = function(card, cue){
     if (!card) return;
@@ -1989,56 +2028,68 @@ if (typeof ytUpdateLoopBtn === "function") ytUpdateLoopBtn();
     var R = rectIn(card, target);
     var midX = R.x + R.w/2, botY = R.y + R.h - 5;
     var p = ptr(card), color = pick();
+    var texts = textRects(card);
+    var pW = 30;
     if (cue === 1){
-      /* 밑줄 + 톡톡 (tap) */
+      /* 밑줄 + 지시봉 톡톡 (tap) — 지시봉은 밑줄 아래에서 글자를 가리지 않고 두드린다 */
       var d = "M"+(R.x-2)+","+(botY+3)+" Q"+midX+","+(botY+8)+" "+(R.x+R.w+2)+","+(botY+1);
       var ln = draw(svg, d, color, 5);
-      p.classList.add("show"); go(p, midX+2, botY-34, 0);
-      setTimeout(function(){ go(p, midX+2, botY-16, 170); }, 300);
-      setTimeout(function(){ go(p, midX+2, botY-36, 190); }, 560);
-      setTimeout(function(){ go(p, midX+2, botY-16, 170); }, 820);
-      setTimeout(function(){ go(p, midX+2, botY-36, 190); }, 1080);
+      var lx = midX - pW/2, ty = safeTop(card, texts, lx, R.y + R.h - 10);
+      p.classList.add("show"); go(p, lx, ty, 0);
+      setTimeout(function(){ go(p, lx, ty-1, 170); }, 320);
+      setTimeout(function(){ go(p, lx, ty, 170); }, 540);
+      setTimeout(function(){ go(p, lx, ty-1, 190); }, 780);
+      setTimeout(function(){ go(p, lx, ty, 170); }, 1030);
       fade(ln, 3200);
       setTimeout(function(){ p.classList.remove("show"); }, 3800);
     } else if (cue === 2){
-      /* 노란 형광펜 + 서로 다른 2궤적 동글동글 2바퀴 + 별·체크 */
-      var band = document.createElement("div"); band.className = "pen-hl";
-      band.style.left = (R.x-5)+"px"; band.style.top = (R.y+2)+"px"; band.style.width = (R.w+12)+"px"; band.style.height = (R.h-2)+"px";
-      card.appendChild(band);
-      requestAnimationFrame(function(){ band.classList.add("on"); });
-      var cx = midX, cy = R.y + R.h/2;
-      var rx = R.w/2 + 12, ry = R.h/2 + 10;
-      var e1 = "M"+(cx-rx)+","+cy+" C"+(cx-rx)+","+(cy-ry*1.6)+" "+(cx+rx)+","+(cy-ry*1.6)+" "+(cx+rx)+","+cy+" C"+(cx+rx)+","+(cy+ry*1.6)+" "+(cx-rx)+","+(cy+ry*1.6)+" "+(cx-rx)+","+cy;
-      var e2 = "M"+(cx-rx*0.96)+","+(cy+4)+" C"+(cx-rx*1.05)+","+(cy+ry*1.7)+" "+(cx+rx*1.05)+","+(cy-ry*1.7)+" "+(cx+rx*0.96)+","+(cy-4)+" C"+(cx+rx*1.1)+","+(cy-ry*1.5)+" "+(cx-rx*1.1)+","+(cy+ry*1.5)+" "+(cx-rx*0.96)+","+(cy+4);
-      var loop1 = draw(svg, e1, color, 4.5);
-      setTimeout(function(){ draw(svg, e2, color, 4.5); }, 420);
+      /* 투명 테두리(fill=none) 타원 2바퀴만 — 글자를 가리지 않는 동그라미 */
+      var cx = midX, cy = R.y + R.h/2 - 2;
+      var rx = R.w/2 - 1, ry = R.h/2 + 5;
+      var loop1 = draw(svg, ellipsePath(cx, cy, rx, ry), color, 4.0);
+      loop1.setAttribute("transform", "rotate(-2 " + cx + " " + cy + ")");
       setTimeout(function(){
-        var sx = R.x + R.w - 4, sy = R.y + 2;
-        var chk = draw(svg, "M"+sx+","+sy+" l6,7 l11,-15", color, 5);
-        fade(chk, 3400);
-      }, 1100);
-      p.classList.add("show"); go(p, R.x + R.w + 2, R.y + R.h - 26, 0);
-      setTimeout(function(){ go(p, R.x + R.w + 2, R.y + R.h - 8, 160); }, 1400);
-      setTimeout(function(){ go(p, R.x + R.w + 2, R.y + R.h - 26, 180); }, 1620);
-      fade(loop1, 3400);
+        var loop2 = draw(svg, ellipsePath(cx, cy + 0.5, rx - 0.5, ry + 1.0), color, 4.0);
+        loop2.setAttribute("transform", "rotate(2.0 " + cx + " " + (cy + 0.5) + ")");
+      }, 420);
+      var lx2 = midX - pW/2, ty2 = safeTop(card, texts, lx2, R.y + R.h - 10);
+      p.classList.add("show"); go(p, lx2, ty2, 0);
+      setTimeout(function(){ go(p, lx2, ty2-1, 170); }, 1300);
+      setTimeout(function(){ go(p, lx2, ty2, 170); }, 1520);
+      setTimeout(function(){ go(p, lx2, ty2-1, 170); }, 1740);
+      setTimeout(function(){ go(p, lx2, ty2, 170); }, 1960);
+      fade(loop1, 4600);
       setTimeout(function(){ p.classList.remove("show"); }, 3900);
     } else if (cue === 3){
-      /* 물결·두 줄 밑줄 + 지시봉 밑줄 따라가기 (slide-follow) */
-      var ex = card.querySelector(".lec-box.ex .lec-exi b") || card.querySelector(".lec-box.ex");
-      if (!ex) { p.classList.remove("show"); return; }
-      var E = rectIn(card, ex);
-      var y1 = E.y + E.h - 3, y2 = E.y + E.h + 5, x0 = E.x - 2, x1 = E.x + E.w + 2;
-      var seg = 14, d1 = "M"+x0+","+y1, d2 = "M"+x0+","+y2;
-      for (var x = x0; x < x1; x += seg){ d1 += " q"+(seg/2)+","+(-5)+" "+seg+",0"; d2 += " q"+(seg/2)+","+(-5)+" "+seg+",0"; }
-      var w1 = draw(svg, d1, color, 4.5);
-      setTimeout(function(){ draw(svg, d2, color, 4.5); }, 600);
-      p.classList.add("show"); go(p, x0-6, y1-34, 0);
-      var steps = 6;
-      for (var k=1;k<=steps;k++){ (function(kk){ setTimeout(function(){ go(p, x0 + (x1-x0)*kk/steps - 6, y1 - 34, 220); }, 500 + kk*230); })(k); }
-      fade(w1, 3800);
-      setTimeout(function(){ p.classList.remove("show"); }, 4400);
+      /* 응용 예문: 지시봉 없이 밑줄만. 예문 2개 모두 두 줄 물결 → 아래 줄은 사라지고 위 줄이 남는다 */
+      var exs = card.querySelectorAll(".lec-box.ex .lec-exi b");
+      if (!exs.length) return;
+      for (var i=0;i<exs.length;i++){
+        (function(el, idx){
+          var E = rectIn(card, el);
+          var y1 = E.y + E.h - 3, y2 = E.y + E.h + 5, x0 = E.x - 2, x1 = E.x + E.w + 2;
+          var seg = 14, d1 = "M"+x0+","+y1, d2 = "M"+x0+","+y2;
+          for (var x = x0; x < x1; x += seg){ d1 += " q"+(seg/2)+","+(-5)+" "+seg+",0"; d2 += " q"+(seg/2)+","+(-5)+" "+seg+",0"; }
+          setTimeout(function(){ draw(svg, d1, color, 4.5); }, idx*520);
+          setTimeout(function(){ var w2 = draw(svg, d2, color, 4.5); fade(w2, 2400); }, idx*520 + 450);
+        })(exs[i], i);
+      }
     }
   };
+  /* 별(★)은 문장(.lec-jp) 첫 줄 오른쪽에 오도록 — 카드 첫 줄이 2줄로 접히는 폭에서도 위치 유지 */
+  function placeLecStars(){
+    var cards = document.querySelectorAll("#lecModal .lec-card");
+    for (var i=0;i<cards.length;i++){
+      var jp = cards[i].querySelector(".lec-jp"), st = cards[i].querySelector(".lec-star");
+      if (jp && st) st.style.top = Math.max(0, jp.offsetTop - 3) + "px";
+    }
+  }
+  window.addEventListener("resize", placeLecStars);
+  var lmEl = document.getElementById("lecModal");
+  if (lmEl && window.MutationObserver) {
+    new MutationObserver(function(){ if (lmEl.classList.contains("open")) placeLecStars(); }).observe(lmEl, {attributes:true, attributeFilter:["class"]});
+  }
+  placeLecStars();
 })();
 </script>
 </body>
